@@ -1,0 +1,188 @@
+{
+  "App": {
+    "skipNav": "Skip to emulator",
+    "brandSubtitle": "Browser emulator",
+    "navigation": {
+      "ariaLabel": "Primary navigation",
+      "emulator": "Emulator",
+      "library": "Library",
+      "settings": "Settings"
+    }
+  },
+  "Home": {
+    "eyebrow": "MVP emulator",
+    "title": "Play GBA ROMs in the browser",
+    "runtimeCapabilities": "Runtime capabilities",
+    "metrics": {
+      "video": "Video",
+      "audio": "Audio",
+      "core": "Core",
+      "saves": "Saves"
+    },
+    "recent": {
+      "title": "Recent games",
+      "description": "Stored locally on this browser.",
+      "empty": "No ROM history yet."
+    },
+    "messages": {
+      "romLoaded": "{name} loaded from local disk.",
+      "storeFailed": "Could not store ROM locally: {message}",
+      "storeFailedGeneric": "Could not store ROM locally."
+    }
+  },
+  "Uploader": {
+    "title": "Load local ROM",
+    "description": "Drop a .gba file here or choose one from disk. Max size: {size}.",
+    "choose": "Choose ROM",
+    "reading": "Reading...",
+    "errors": {
+      "unsupported": "Only .gba ROM files are supported.",
+      "tooLarge": "ROM must be 100 MB or smaller.",
+      "readFailed": "Failed to read ROM."
+    }
+  },
+  "Emulator": {
+    "screenAria": "Game screen",
+    "fullscreen": "Fullscreen",
+    "videoOutput": "Game Boy Advance video output",
+    "noRomTitle": "No ROM loaded",
+    "noRomDescription": "Upload a local .gba file to initialize the emulator.",
+    "booting": "Booting core...",
+    "pressedButtons": "Pressed buttons",
+    "inputIdle": "Input idle",
+    "fit": "Fit",
+    "run": "Run",
+    "pause": "Pause",
+    "reset": "Reset",
+    "saveSram": "Save SRAM",
+    "loadSram": "Load SRAM",
+    "status": {
+      "idle": "Idle",
+      "loading-core": "Loading core",
+      "missing-core": "Missing core",
+      "ready": "Ready",
+      "running": "Running",
+      "paused": "Paused",
+      "error": "Error"
+    },
+    "messages": {
+      "idle": "Upload a .gba ROM to begin.",
+      "loadingCore": "Loading emulator core...",
+      "loadedWithSram": "ROM loaded with local SRAM.",
+      "loadedReady": "ROM loaded. Ready to play.",
+      "fallback": "mGBA WASM assets missing. Starting with GBA.js fallback core...",
+      "gbajsStarting": "Starting GBA.js core...",
+      "gbajsRefused": "GBA.js refused to start this ROM.",
+      "gbajsRunning": "Running with GBA.js fallback core. Add mGBA WASM assets later for the target core.",
+      "gbajsStartFailed": "Failed to start GBA.js core.",
+      "stateLoadedShort": "State loaded.",
+      "bootFailed": "Failed to boot emulator.",
+      "gbajsNoSram": "GBA.js exposes save states; SRAM export is not available.",
+      "coreNoSram": "This core did not provide SRAM data yet.",
+      "sramSaved": "SRAM saved locally.",
+      "noSram": "No SRAM save found for this ROM.",
+      "sramLoaded": "SRAM loaded.",
+      "noState": "This core did not provide save state data.",
+      "stateSaved": "State saved to slot {slot}.",
+      "stateLoaded": "State loaded from slot {slot}.",
+      "paused": "Paused.",
+      "running": "Running.",
+      "gbajsReset": "GBA.js core reset.",
+      "coreReset": "Core reset."
+    }
+  },
+  "TouchControls": {
+    "touchControls": "Touch controls",
+    "shoulderButtons": "Shoulder buttons",
+    "directionalPad": "Directional pad",
+    "actionButtons": "Action buttons",
+    "systemButtons": "System buttons",
+    "up": "Up",
+    "left": "Left",
+    "right": "Right",
+    "down": "Down",
+    "select": "Select",
+    "start": "Start"
+  },
+  "SaveStates": {
+    "title": "Save states",
+    "description": "10 local slots stored in IndexedDB.",
+    "slot": "Slot {slot}",
+    "empty": "Empty",
+    "saveAria": "Save state to slot {slot}",
+    "loadAria": "Load state from slot {slot}",
+    "settingsNoRom": "Load a ROM on the emulator page to view local save slots.",
+    "settingsRom": "Current ROM"
+  },
+  "Library": {
+    "eyebrow": "Local library",
+    "title": "Recent ROMs",
+    "name": "Name",
+    "size": "Size",
+    "lastPlayed": "Last played",
+    "empty": "Upload a ROM on the emulator page to build your local library."
+  },
+  "Settings": {
+    "eyebrow": "Settings",
+    "title": "Console setup",
+    "language": {
+      "title": "Language",
+      "description": "Switch the interface language for navigation, settings, and emulator controls."
+    },
+    "theme": {
+      "title": "Theme",
+      "description": "Switch the emulator shell without interrupting the running ROM."
+    },
+    "keyboard": {
+      "title": "Keyboard map",
+      "description": "Default bindings for desktop play."
+    },
+    "core": {
+      "title": "Core assets",
+      "description": "mGBA WASM adapter files and fallback runtime.",
+      "body": "Place Emscripten-built mGBA artifacts at <mgbaJs></mgbaJs> and <mgbaWasm></mgbaWasm>. The loader expects <createCore></createCore> to expose the browser adapter used by the emulator layer. Until those files exist, GoGBA runs ROMs with the bundled GBA.js fallback core."
+    },
+    "toggle": {
+      "expand": "Expand {title}",
+      "collapse": "Collapse {title}"
+    },
+    "storage": {
+      "title": "Storage",
+      "description": "Local SRAM and instant save slots for the active ROM."
+    }
+  },
+  "Language": {
+    "ariaLabel": "Language",
+    "native": {
+      "en": "English interface",
+      "zh": "Chinese interface",
+      "ja": "Japanese interface",
+      "ko": "Korean interface"
+    }
+  },
+  "Theme": {
+    "ariaLabel": "Theme",
+    "options": {
+      "circuit": {
+        "name": "Circuit",
+        "description": "Dark glass, mint grid, arcade workbench."
+      },
+      "sakura": {
+        "name": "Sakura",
+        "description": "Soft handheld pink with crisp teal controls."
+      },
+      "olive": {
+        "name": "Olive",
+        "description": "DMG-inspired green shell and LCD contrast."
+      },
+      "famicom": {
+        "name": "Famicom",
+        "description": "Warm ivory panels, red accents, blue status."
+      },
+      "violet": {
+        "name": "Violet",
+        "description": "Late-night neon violet with amber highlights."
+      }
+    }
+  }
+}

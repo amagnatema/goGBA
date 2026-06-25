@@ -1,0 +1,188 @@
+{
+  "App": {
+    "skipNav": "跳到模拟器",
+    "brandSubtitle": "浏览器模拟器",
+    "navigation": {
+      "ariaLabel": "主导航",
+      "emulator": "模拟器",
+      "library": "游戏库",
+      "settings": "设置"
+    }
+  },
+  "Home": {
+    "eyebrow": "MVP 模拟器",
+    "title": "在浏览器里游玩 GBA ROM",
+    "runtimeCapabilities": "运行能力",
+    "metrics": {
+      "video": "视频",
+      "audio": "音频",
+      "core": "核心",
+      "saves": "存档"
+    },
+    "recent": {
+      "title": "最近游戏",
+      "description": "保存在当前浏览器本地。",
+      "empty": "还没有 ROM 历史。"
+    },
+    "messages": {
+      "romLoaded": "{name} 已从本地磁盘载入。",
+      "storeFailed": "无法在本地保存 ROM：{message}",
+      "storeFailedGeneric": "无法在本地保存 ROM。"
+    }
+  },
+  "Uploader": {
+    "title": "载入本地 ROM",
+    "description": "把 .gba 文件拖到这里，或从磁盘选择一个。最大大小：{size}。",
+    "choose": "选择 ROM",
+    "reading": "读取中...",
+    "errors": {
+      "unsupported": "仅支持 .gba ROM 文件。",
+      "tooLarge": "ROM 必须小于或等于 100 MB。",
+      "readFailed": "读取 ROM 失败。"
+    }
+  },
+  "Emulator": {
+    "screenAria": "游戏画面",
+    "fullscreen": "全屏",
+    "videoOutput": "Game Boy Advance 视频输出",
+    "noRomTitle": "尚未载入 ROM",
+    "noRomDescription": "上传本地 .gba 文件来初始化模拟器。",
+    "booting": "核心启动中...",
+    "pressedButtons": "已按下按钮",
+    "inputIdle": "输入空闲",
+    "fit": "适应",
+    "run": "运行",
+    "pause": "暂停",
+    "reset": "重置",
+    "saveSram": "保存 SRAM",
+    "loadSram": "载入 SRAM",
+    "status": {
+      "idle": "空闲",
+      "loading-core": "载入核心",
+      "missing-core": "缺少核心",
+      "ready": "就绪",
+      "running": "运行中",
+      "paused": "已暂停",
+      "error": "错误"
+    },
+    "messages": {
+      "idle": "上传一个 .gba ROM 开始。",
+      "loadingCore": "正在载入模拟器核心...",
+      "loadedWithSram": "ROM 已载入，并应用本地 SRAM。",
+      "loadedReady": "ROM 已载入，可以开始游玩。",
+      "fallback": "缺少 mGBA WASM 资源，正在使用 GBA.js 备用核心启动...",
+      "gbajsStarting": "正在启动 GBA.js 核心...",
+      "gbajsRefused": "GBA.js 拒绝启动这个 ROM。",
+      "gbajsRunning": "正在使用 GBA.js 备用核心运行。稍后添加 mGBA WASM 资源即可使用目标核心。",
+      "gbajsStartFailed": "GBA.js 核心启动失败。",
+      "stateLoadedShort": "即时存档已载入。",
+      "bootFailed": "模拟器启动失败。",
+      "gbajsNoSram": "GBA.js 提供即时存档；SRAM 导出不可用。",
+      "coreNoSram": "当前核心尚未提供 SRAM 数据。",
+      "sramSaved": "SRAM 已保存到本地。",
+      "noSram": "没有找到该 ROM 的 SRAM 存档。",
+      "sramLoaded": "SRAM 已载入。",
+      "noState": "当前核心没有提供即时存档数据。",
+      "stateSaved": "即时存档已保存到槽位 {slot}。",
+      "stateLoaded": "已从槽位 {slot} 载入即时存档。",
+      "paused": "已暂停。",
+      "running": "运行中。",
+      "gbajsReset": "GBA.js 核心已重置。",
+      "coreReset": "核心已重置。"
+    }
+  },
+  "TouchControls": {
+    "touchControls": "触控按键",
+    "shoulderButtons": "肩键",
+    "directionalPad": "方向键",
+    "actionButtons": "动作键",
+    "systemButtons": "系统键",
+    "up": "上",
+    "left": "左",
+    "right": "右",
+    "down": "下",
+    "select": "选择",
+    "start": "开始"
+  },
+  "SaveStates": {
+    "title": "即时存档",
+    "description": "10 个本地槽位，存储在 IndexedDB。",
+    "slot": "槽位 {slot}",
+    "empty": "空",
+    "saveAria": "保存即时存档到槽位 {slot}",
+    "loadAria": "从槽位 {slot} 载入即时存档",
+    "settingsNoRom": "在模拟器页面载入 ROM 后，这里会显示本地存档槽位。",
+    "settingsRom": "当前 ROM"
+  },
+  "Library": {
+    "eyebrow": "本地游戏库",
+    "title": "最近 ROM",
+    "name": "名称",
+    "size": "大小",
+    "lastPlayed": "上次游玩",
+    "empty": "在模拟器页面上传 ROM 后，这里会生成本地游戏库。"
+  },
+  "Settings": {
+    "eyebrow": "设置",
+    "title": "主机设置",
+    "language": {
+      "title": "语言",
+      "description": "切换导航、设置和模拟器控制的界面语言。"
+    },
+    "theme": {
+      "title": "主题",
+      "description": "切换模拟器外观，不会中断正在运行的 ROM。"
+    },
+    "keyboard": {
+      "title": "键盘映射",
+      "description": "桌面游玩的默认绑定。"
+    },
+    "core": {
+      "title": "核心资源",
+      "description": "mGBA WASM 适配文件与备用运行时。",
+      "body": "将 Emscripten 构建的 mGBA 资源放在 <mgbaJs></mgbaJs> 和 <mgbaWasm></mgbaWasm>。加载器会期望 <createCore></createCore> 暴露模拟器层使用的浏览器适配器。在这些文件存在之前，GoGBA 会使用内置的 GBA.js 备用核心运行 ROM。"
+    },
+    "toggle": {
+      "expand": "展开{title}",
+      "collapse": "收起{title}"
+    },
+    "storage": {
+      "title": "存储",
+      "description": "当前 ROM 的本地 SRAM 与即时存档槽位。"
+    }
+  },
+  "Language": {
+    "ariaLabel": "语言",
+    "native": {
+      "en": "英文界面",
+      "zh": "中文界面",
+      "ja": "日文界面",
+      "ko": "韩文界面"
+    }
+  },
+  "Theme": {
+    "ariaLabel": "主题",
+    "options": {
+      "circuit": {
+        "name": "电路",
+        "description": "深色玻璃、薄荷网格、街机工作台。"
+      },
+      "sakura": {
+        "name": "樱花",
+        "description": "柔和掌机粉，搭配清爽青绿色控制。"
+      },
+      "olive": {
+        "name": "橄榄",
+        "description": "受 DMG 启发的绿色外壳和 LCD 对比。"
+      },
+      "famicom": {
+        "name": "红白机",
+        "description": "暖象牙面板、红色点缀、蓝色状态。"
+      },
+      "violet": {
+        "name": "紫夜",
+        "description": "深夜霓虹紫，配琥珀高光。"
+      }
+    }
+  }
+}

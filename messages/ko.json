@@ -1,0 +1,188 @@
+{
+  "App": {
+    "skipNav": "에뮬레이터로 건너뛰기",
+    "brandSubtitle": "브라우저 에뮬레이터",
+    "navigation": {
+      "ariaLabel": "기본 내비게이션",
+      "emulator": "에뮬레이터",
+      "library": "라이브러리",
+      "settings": "설정"
+    }
+  },
+  "Home": {
+    "eyebrow": "MVP 에뮬레이터",
+    "title": "브라우저에서 GBA ROM 플레이",
+    "runtimeCapabilities": "런타임 기능",
+    "metrics": {
+      "video": "비디오",
+      "audio": "오디오",
+      "core": "코어",
+      "saves": "세이브"
+    },
+    "recent": {
+      "title": "최근 게임",
+      "description": "이 브라우저에 로컬로 저장됩니다.",
+      "empty": "아직 ROM 기록이 없습니다."
+    },
+    "messages": {
+      "romLoaded": "{name}을(를) 로컬 디스크에서 불러왔습니다.",
+      "storeFailed": "ROM을 로컬에 저장할 수 없습니다: {message}",
+      "storeFailedGeneric": "ROM을 로컬에 저장할 수 없습니다."
+    }
+  },
+  "Uploader": {
+    "title": "로컬 ROM 불러오기",
+    "description": ".gba 파일을 여기로 드롭하거나 디스크에서 선택하세요. 최대 크기: {size}.",
+    "choose": "ROM 선택",
+    "reading": "읽는 중...",
+    "errors": {
+      "unsupported": ".gba ROM 파일만 지원됩니다.",
+      "tooLarge": "ROM은 100 MB 이하여야 합니다.",
+      "readFailed": "ROM을 읽지 못했습니다."
+    }
+  },
+  "Emulator": {
+    "screenAria": "게임 화면",
+    "fullscreen": "전체 화면",
+    "videoOutput": "Game Boy Advance 비디오 출력",
+    "noRomTitle": "ROM이 로드되지 않음",
+    "noRomDescription": "로컬 .gba 파일을 업로드해 에뮬레이터를 초기화하세요.",
+    "booting": "코어 부팅 중...",
+    "pressedButtons": "눌린 버튼",
+    "inputIdle": "입력 대기",
+    "fit": "맞춤",
+    "run": "실행",
+    "pause": "일시정지",
+    "reset": "초기화",
+    "saveSram": "SRAM 저장",
+    "loadSram": "SRAM 불러오기",
+    "status": {
+      "idle": "대기",
+      "loading-core": "코어 로딩",
+      "missing-core": "코어 없음",
+      "ready": "준비됨",
+      "running": "실행 중",
+      "paused": "일시정지됨",
+      "error": "오류"
+    },
+    "messages": {
+      "idle": ".gba ROM을 업로드해 시작하세요.",
+      "loadingCore": "에뮬레이터 코어를 불러오는 중...",
+      "loadedWithSram": "ROM을 로드하고 로컬 SRAM을 적용했습니다.",
+      "loadedReady": "ROM이 로드되었습니다. 플레이할 수 있습니다.",
+      "fallback": "mGBA WASM 에셋이 없습니다. GBA.js 대체 코어로 시작합니다...",
+      "gbajsStarting": "GBA.js 코어를 시작하는 중...",
+      "gbajsRefused": "GBA.js가 이 ROM 시작을 거부했습니다.",
+      "gbajsRunning": "GBA.js 대체 코어로 실행 중입니다. 나중에 mGBA WASM 에셋을 추가하면 대상 코어를 사용할 수 있습니다.",
+      "gbajsStartFailed": "GBA.js 코어를 시작하지 못했습니다.",
+      "stateLoadedShort": "상태를 불러왔습니다.",
+      "bootFailed": "에뮬레이터를 부팅하지 못했습니다.",
+      "gbajsNoSram": "GBA.js는 상태 저장을 제공하지만 SRAM 내보내기는 사용할 수 없습니다.",
+      "coreNoSram": "이 코어는 아직 SRAM 데이터를 제공하지 않습니다.",
+      "sramSaved": "SRAM을 로컬에 저장했습니다.",
+      "noSram": "이 ROM의 SRAM 세이브를 찾을 수 없습니다.",
+      "sramLoaded": "SRAM을 불러왔습니다.",
+      "noState": "이 코어는 상태 저장 데이터를 제공하지 않습니다.",
+      "stateSaved": "상태를 슬롯 {slot}에 저장했습니다.",
+      "stateLoaded": "슬롯 {slot}에서 상태를 불러왔습니다.",
+      "paused": "일시정지했습니다.",
+      "running": "실행 중입니다.",
+      "gbajsReset": "GBA.js 코어를 초기화했습니다.",
+      "coreReset": "코어를 초기화했습니다."
+    }
+  },
+  "TouchControls": {
+    "touchControls": "터치 컨트롤",
+    "shoulderButtons": "숄더 버튼",
+    "directionalPad": "방향 패드",
+    "actionButtons": "액션 버튼",
+    "systemButtons": "시스템 버튼",
+    "up": "위",
+    "left": "왼쪽",
+    "right": "오른쪽",
+    "down": "아래",
+    "select": "선택",
+    "start": "시작"
+  },
+  "SaveStates": {
+    "title": "상태 저장",
+    "description": "IndexedDB에 저장되는 10개의 로컬 슬롯.",
+    "slot": "슬롯 {slot}",
+    "empty": "비어 있음",
+    "saveAria": "슬롯 {slot}에 상태 저장",
+    "loadAria": "슬롯 {slot}에서 상태 불러오기",
+    "settingsNoRom": "에뮬레이터 페이지에서 ROM을 불러오면 로컬 저장 슬롯이 표시됩니다.",
+    "settingsRom": "현재 ROM"
+  },
+  "Library": {
+    "eyebrow": "로컬 라이브러리",
+    "title": "최근 ROM",
+    "name": "이름",
+    "size": "크기",
+    "lastPlayed": "마지막 플레이",
+    "empty": "에뮬레이터 페이지에서 ROM을 업로드하면 로컬 라이브러리가 만들어집니다."
+  },
+  "Settings": {
+    "eyebrow": "설정",
+    "title": "콘솔 설정",
+    "language": {
+      "title": "언어",
+      "description": "내비게이션, 설정, 에뮬레이터 컨트롤의 인터페이스 언어를 전환합니다."
+    },
+    "theme": {
+      "title": "테마",
+      "description": "실행 중인 ROM을 중단하지 않고 에뮬레이터 외형을 바꿉니다."
+    },
+    "keyboard": {
+      "title": "키보드 매핑",
+      "description": "데스크톱 플레이용 기본 바인딩입니다."
+    },
+    "core": {
+      "title": "코어 에셋",
+      "description": "mGBA WASM 어댑터 파일과 대체 런타임.",
+      "body": "Emscripten으로 빌드한 mGBA 에셋을 <mgbaJs></mgbaJs> 및 <mgbaWasm></mgbaWasm>에 배치하세요. 로더는 에뮬레이터 계층에서 사용하는 브라우저 어댑터를 <createCore></createCore>가 노출한다고 가정합니다. 해당 파일이 있기 전까지 GoGBA는 내장 GBA.js 대체 코어로 ROM을 실행합니다."
+    },
+    "toggle": {
+      "expand": "{title} 펼치기",
+      "collapse": "{title} 접기"
+    },
+    "storage": {
+      "title": "저장소",
+      "description": "현재 ROM의 로컬 SRAM 및 즉시 저장 슬롯."
+    }
+  },
+  "Language": {
+    "ariaLabel": "언어",
+    "native": {
+      "en": "영어 인터페이스",
+      "zh": "중국어 인터페이스",
+      "ja": "일본어 인터페이스",
+      "ko": "한국어 인터페이스"
+    }
+  },
+  "Theme": {
+    "ariaLabel": "테마",
+    "options": {
+      "circuit": {
+        "name": "Circuit",
+        "description": "어두운 유리감, 민트 그리드, 아케이드 작업대."
+      },
+      "sakura": {
+        "name": "Sakura",
+        "description": "부드러운 휴대기기 핑크와 선명한 틸 컨트롤."
+      },
+      "olive": {
+        "name": "Olive",
+        "description": "DMG에서 영감을 받은 녹색 셸과 LCD 대비."
+      },
+      "famicom": {
+        "name": "Famicom",
+        "description": "따뜻한 아이보리 패널, 빨간 포인트, 파란 상태 표시."
+      },
+      "violet": {
+        "name": "Violet",
+        "description": "늦은 밤 네온 바이올렛과 앰버 하이라이트."
+      }
+    }
+  }
+}

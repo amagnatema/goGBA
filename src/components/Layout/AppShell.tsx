@@ -1,0 +1,50 @@
+import type { ReactNode } from "react";
+import { Gamepad2, Library, Settings } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+
+type AppShellProps = {
+  children: ReactNode;
+};
+
+const navItems = [
+  { href: "/", labelKey: "emulator", icon: Gamepad2 },
+  { href: "/library", labelKey: "library", icon: Library },
+  { href: "/settings", labelKey: "settings", icon: Settings },
+] as const;
+
+export function AppShell({ children }: AppShellProps) {
+  const t = useTranslations("App");
+
+  return (
+    <>
+      <a className="skip-nav" href="#main">
+        {t("skipNav")}
+      </a>
+      <div className="app-shell">
+        <aside className="side-nav" aria-label={t("navigation.ariaLabel")}>
+          <Link className="brand" href="/">
+            <span className="brand-mark" aria-hidden="true">
+              G
+            </span>
+            <span>
+              <strong>GoGBA</strong>
+              <small>{t("brandSubtitle")}</small>
+            </span>
+          </Link>
+          <nav>
+            {navItems.map((item) => (
+              <Link className="nav-link" key={item.href} href={item.href}>
+                <item.icon size={18} aria-hidden="true" />
+                {t(`navigation.${item.labelKey}`)}
+              </Link>
+            ))}
+          </nav>
+        </aside>
+        <main id="main" className="app-main">
+          {children}
+        </main>
+      </div>
+    </>
+  );
+}

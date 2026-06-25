@@ -1,0 +1,188 @@
+{
+  "App": {
+    "skipNav": "エミュレーターへ移動",
+    "brandSubtitle": "ブラウザーエミュレーター",
+    "navigation": {
+      "ariaLabel": "メインナビゲーション",
+      "emulator": "エミュレーター",
+      "library": "ライブラリ",
+      "settings": "設定"
+    }
+  },
+  "Home": {
+    "eyebrow": "MVP エミュレーター",
+    "title": "ブラウザーで GBA ROM をプレイ",
+    "runtimeCapabilities": "実行機能",
+    "metrics": {
+      "video": "映像",
+      "audio": "音声",
+      "core": "コア",
+      "saves": "セーブ"
+    },
+    "recent": {
+      "title": "最近のゲーム",
+      "description": "このブラウザーにローカル保存されます。",
+      "empty": "ROM 履歴はまだありません。"
+    },
+    "messages": {
+      "romLoaded": "{name} をローカルディスクから読み込みました。",
+      "storeFailed": "ROM をローカル保存できませんでした: {message}",
+      "storeFailedGeneric": "ROM をローカル保存できませんでした。"
+    }
+  },
+  "Uploader": {
+    "title": "ローカル ROM を読み込む",
+    "description": ".gba ファイルをここにドロップするか、ディスクから選択してください。最大サイズ: {size}。",
+    "choose": "ROM を選択",
+    "reading": "読み込み中...",
+    "errors": {
+      "unsupported": ".gba ROM ファイルのみ対応しています。",
+      "tooLarge": "ROM は 100 MB 以下にしてください。",
+      "readFailed": "ROM の読み込みに失敗しました。"
+    }
+  },
+  "Emulator": {
+    "screenAria": "ゲーム画面",
+    "fullscreen": "全画面",
+    "videoOutput": "Game Boy Advance 映像出力",
+    "noRomTitle": "ROM が読み込まれていません",
+    "noRomDescription": "ローカルの .gba ファイルをアップロードしてエミュレーターを初期化してください。",
+    "booting": "コアを起動中...",
+    "pressedButtons": "押下中のボタン",
+    "inputIdle": "入力なし",
+    "fit": "調整",
+    "run": "実行",
+    "pause": "一時停止",
+    "reset": "リセット",
+    "saveSram": "SRAM を保存",
+    "loadSram": "SRAM を読み込む",
+    "status": {
+      "idle": "待機中",
+      "loading-core": "コア読み込み中",
+      "missing-core": "コアなし",
+      "ready": "準備完了",
+      "running": "実行中",
+      "paused": "一時停止中",
+      "error": "エラー"
+    },
+    "messages": {
+      "idle": ".gba ROM をアップロードして開始します。",
+      "loadingCore": "エミュレーターコアを読み込み中...",
+      "loadedWithSram": "ROM を読み込み、ローカル SRAM を適用しました。",
+      "loadedReady": "ROM を読み込みました。プレイできます。",
+      "fallback": "mGBA WASM アセットが見つかりません。GBA.js フォールバックコアで起動します...",
+      "gbajsStarting": "GBA.js コアを起動中...",
+      "gbajsRefused": "GBA.js がこの ROM の起動を拒否しました。",
+      "gbajsRunning": "GBA.js フォールバックコアで実行中です。後で mGBA WASM アセットを追加するとターゲットコアを使用できます。",
+      "gbajsStartFailed": "GBA.js コアの起動に失敗しました。",
+      "stateLoadedShort": "ステートを読み込みました。",
+      "bootFailed": "エミュレーターの起動に失敗しました。",
+      "gbajsNoSram": "GBA.js はステートセーブに対応していますが、SRAM エクスポートは利用できません。",
+      "coreNoSram": "このコアはまだ SRAM データを提供していません。",
+      "sramSaved": "SRAM をローカルに保存しました。",
+      "noSram": "この ROM の SRAM セーブが見つかりません。",
+      "sramLoaded": "SRAM を読み込みました。",
+      "noState": "このコアはステートセーブデータを提供していません。",
+      "stateSaved": "ステートをスロット {slot} に保存しました。",
+      "stateLoaded": "スロット {slot} からステートを読み込みました。",
+      "paused": "一時停止しました。",
+      "running": "実行中です。",
+      "gbajsReset": "GBA.js コアをリセットしました。",
+      "coreReset": "コアをリセットしました。"
+    }
+  },
+  "TouchControls": {
+    "touchControls": "タッチ操作",
+    "shoulderButtons": "ショルダーボタン",
+    "directionalPad": "方向パッド",
+    "actionButtons": "アクションボタン",
+    "systemButtons": "システムボタン",
+    "up": "上",
+    "left": "左",
+    "right": "右",
+    "down": "下",
+    "select": "セレクト",
+    "start": "スタート"
+  },
+  "SaveStates": {
+    "title": "ステートセーブ",
+    "description": "IndexedDB に保存される 10 個のローカルスロット。",
+    "slot": "スロット {slot}",
+    "empty": "空",
+    "saveAria": "スロット {slot} にステートを保存",
+    "loadAria": "スロット {slot} からステートを読み込む",
+    "settingsNoRom": "エミュレータページで ROM を読み込むと、ローカル保存スロットが表示されます。",
+    "settingsRom": "現在の ROM"
+  },
+  "Library": {
+    "eyebrow": "ローカルライブラリ",
+    "title": "最近の ROM",
+    "name": "名前",
+    "size": "サイズ",
+    "lastPlayed": "最終プレイ",
+    "empty": "エミュレーターページで ROM をアップロードすると、ローカルライブラリが作成されます。"
+  },
+  "Settings": {
+    "eyebrow": "設定",
+    "title": "コンソール設定",
+    "language": {
+      "title": "言語",
+      "description": "ナビゲーション、設定、エミュレーター操作の表示言語を切り替えます。"
+    },
+    "theme": {
+      "title": "テーマ",
+      "description": "実行中の ROM を止めずにエミュレーターの外観を切り替えます。"
+    },
+    "keyboard": {
+      "title": "キーボード割り当て",
+      "description": "デスクトッププレイ用の既定バインドです。"
+    },
+    "core": {
+      "title": "コアアセット",
+      "description": "mGBA WASM アダプターファイルとフォールバックランタイム。",
+      "body": "Emscripten でビルドした mGBA アセットを <mgbaJs></mgbaJs> と <mgbaWasm></mgbaWasm> に配置してください。ローダーは、エミュレーター層で使用するブラウザーアダプターを <createCore></createCore> が公開することを想定しています。これらのファイルが存在するまでは、GoGBA は内蔵の GBA.js フォールバックコアで ROM を実行します。"
+    },
+    "toggle": {
+      "expand": "{title}を展開",
+      "collapse": "{title}を折りたたむ"
+    },
+    "storage": {
+      "title": "ストレージ",
+      "description": "現在の ROM のローカル SRAM とステート保存スロット。"
+    }
+  },
+  "Language": {
+    "ariaLabel": "言語",
+    "native": {
+      "en": "英語インターフェース",
+      "zh": "中国語インターフェース",
+      "ja": "日本語インターフェース",
+      "ko": "韓国語インターフェース"
+    }
+  },
+  "Theme": {
+    "ariaLabel": "テーマ",
+    "options": {
+      "circuit": {
+        "name": "Circuit",
+        "description": "ダークガラス、ミントのグリッド、アーケード風ワークベンチ。"
+      },
+      "sakura": {
+        "name": "Sakura",
+        "description": "やわらかな携帯機ピンクと鮮やかなティール操作部。"
+      },
+      "olive": {
+        "name": "Olive",
+        "description": "DMG 風のグリーンシェルと LCD コントラスト。"
+      },
+      "famicom": {
+        "name": "Famicom",
+        "description": "温かいアイボリーパネル、赤いアクセント、青いステータス。"
+      },
+      "violet": {
+        "name": "Violet",
+        "description": "深夜のネオンバイオレットとアンバーのハイライト。"
+      }
+    }
+  }
+}
