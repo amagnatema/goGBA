@@ -244,7 +244,6 @@ export function EmulatorCanvas() {
           {runtime === "gbajs" && activeRom ? (
             <GbajsRunner
               romData={activeRom.data}
-              scale={scale}
               onStateReady={(api) => {
                 gbajsStateApiRef.current = api;
               }}

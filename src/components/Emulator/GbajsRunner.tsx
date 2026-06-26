@@ -2,13 +2,12 @@
 
 import ReactGbaJs, { GbaContext, type GbaJsContextValue, type GbaJsLogLevel } from "react-gbajs";
 import { useTranslations } from "next-intl";
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { GbaButton } from "@/types/emulator";
 import { useEmulatorStore } from "@/store/emulatorStore";
 
 type GbajsRunnerProps = {
   romData: ArrayBuffer;
-  scale: 1 | 2 | 3 | "fit";
   onStateReady: (api: {
     saveState: () => unknown;
     loadState: (state: unknown) => void;
@@ -179,7 +178,7 @@ function sendButton(gba: GbaInstance, button: GbaButton, pressed: boolean) {
   dispatchVirtualKey(button, pressed);
 }
 
-export function GbajsRunner({ romData, scale, onStateReady }: GbajsRunnerProps) {
+export function GbajsRunner({ romData, onStateReady }: GbajsRunnerProps) {
   const t = useTranslations("Emulator.messages");
   const { gba, play } = useContext(GbaContext);
   const [fps, setFps] = useState<number | null>(null);
@@ -194,7 +193,6 @@ export function GbajsRunner({ romData, scale, onStateReady }: GbajsRunnerProps) 
   const setInputBridge = useEmulatorStore((state) => state.setInputBridge);
   const pressedButtons = useEmulatorStore((state) => state.pressedButtons);
 
-  const emulatorScale = useMemo(() => (scale === "fit" ? 3 : scale), [scale]);
   const fpsText = fps === null || !Number.isFinite(fps) ? "FPS --" : `FPS ${Math.round(fps)}`;
 
   const deferUpdate = useCallback((update: () => void) => {
@@ -348,7 +346,7 @@ export function GbajsRunner({ romData, scale, onStateReady }: GbajsRunnerProps) 
   return (
     <div className="gbajs-frame">
       <ReactGbaJs
-        scale={emulatorScale}
+        scale={1}
         volume={0.85}
         onFpsReported={handleFps}
         onLogReceived={handleLog}

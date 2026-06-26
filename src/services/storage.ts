@@ -1,8 +1,9 @@
 import type { RomFile, SaveRecord } from "@/types/emulator";
-import { getRecentRoms, getSramSave, getStateSlots, saveRecord, saveRom } from "./indexedDB";
+import { deleteRom, getRecentRoms, getSramSave, getStateSlots, saveRecord, saveRom } from "./indexedDB";
 
 export const localStorageService = {
   saveRom,
+  deleteRom,
   getRecentRoms,
   saveRecord,
   getSramSave,

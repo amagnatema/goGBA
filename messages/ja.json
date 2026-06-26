@@ -120,7 +120,19 @@
     "name": "名前",
     "size": "サイズ",
     "lastPlayed": "最終プレイ",
-    "empty": "エミュレーターページで ROM をアップロードすると、ローカルライブラリが作成されます。"
+    "actions": "操作",
+    "play": "プレイ",
+    "import": "ROM を追加",
+    "reading": "読み込み中...",
+    "importTitle": "ゲームを追加",
+    "importDescription": ".gba ファイルをドロップするか、ディスクから選択します。最大サイズ：{size}。",
+    "imported": "{name} をライブラリに追加しました。",
+    "deleted": "{name} をライブラリから削除しました。",
+    "deleteAria": "{name} を削除",
+    "unsupported": ".gba ROM ファイルのみ対応しています。",
+    "tooLarge": "ROM は {size} 以下である必要があります。",
+    "readFailed": "ROM の読み込みに失敗しました。",
+    "empty": "ROM はまだありません。右側からローカル .gba ファイルを追加できます。"
   },
   "Settings": {
     "eyebrow": "設定",

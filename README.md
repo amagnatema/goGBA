@@ -51,3 +51,22 @@ npm run dev
 ```
 
 Then open `http://localhost:3000`.
+
+## Cloudflare Deployment Cache
+
+In Cloudflare, enable compression for the zone:
+
+```text
+Brotli
+Gzip
+```
+
+Static runtime assets are configured with long-lived browser cache headers:
+
+```text
+Cache-Control: public, max-age=31536000, immutable
+```
+
+This applies to `public/mgba.wasm`, `public/mgba.js`, `public/bios.bin`, fonts, images, CSS, JS, and hashed Next.js build assets. The mGBA WASM runtime is therefore downloaded once by returning users unless the asset URL changes or their browser cache is cleared.
+
+When replacing non-hashed files such as `public/mgba.wasm`, use a new filename or purge the Cloudflare cache after deployment so existing users do not keep the old immutable asset.

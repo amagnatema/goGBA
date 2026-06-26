@@ -120,7 +120,19 @@
     "name": "Name",
     "size": "Size",
     "lastPlayed": "Last played",
-    "empty": "Upload a ROM on the emulator page to build your local library."
+    "actions": "Actions",
+    "play": "Play",
+    "import": "Import ROM",
+    "reading": "Reading...",
+    "importTitle": "Import games",
+    "importDescription": "Drop a .gba file or choose one from disk. Max size: {size}.",
+    "imported": "{name} was added to the library.",
+    "deleted": "{name} was removed from the library.",
+    "deleteAria": "Delete {name}",
+    "unsupported": "Only .gba ROM files are supported.",
+    "tooLarge": "ROM must be {size} or smaller.",
+    "readFailed": "Failed to read ROM.",
+    "empty": "No ROMs yet. Import a local .gba file on the right."
   },
   "Settings": {
     "eyebrow": "Settings",

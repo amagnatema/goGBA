@@ -120,7 +120,19 @@
     "name": "名称",
     "size": "大小",
     "lastPlayed": "上次游玩",
-    "empty": "在模拟器页面上传 ROM 后，这里会生成本地游戏库。"
+    "actions": "操作",
+    "play": "游玩",
+    "import": "导入 ROM",
+    "reading": "读取中...",
+    "importTitle": "导入游戏",
+    "importDescription": "拖入 .gba 文件，或从磁盘选择。最大大小：{size}。",
+    "imported": "{name} 已加入游戏库。",
+    "deleted": "{name} 已从游戏库删除。",
+    "deleteAria": "删除 {name}",
+    "unsupported": "仅支持 .gba ROM 文件。",
+    "tooLarge": "ROM 必须小于或等于 {size}。",
+    "readFailed": "读取 ROM 失败。",
+    "empty": "还没有 ROM。可以在右侧导入一个本地 .gba 文件。"
   },
   "Settings": {
     "eyebrow": "设置",

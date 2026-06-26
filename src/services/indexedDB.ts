@@ -78,6 +78,10 @@ export async function saveRom(rom: RomFile): Promise<void> {
   await transaction("roms", "readwrite", (store) => store.put(rom));
 }
 
+export async function deleteRom(romId: string): Promise<void> {
+  await transaction("roms", "readwrite", (store) => store.delete(romId));
+}
+
 export async function getRecentRoms(limit = 12): Promise<RomFile[]> {
   const db = await openDatabase();
 
