@@ -1,4 +1,5 @@
 import type { EmulatorCore, EmulatorCoreFactory } from "@/types/emulator";
+import { runtimeAssets } from "@/config/runtimeAssets";
 
 declare global {
   interface Window {
@@ -26,21 +27,18 @@ async function loadMgbaFactory(): Promise<EmulatorCoreFactory | null> {
   if (typeof window === "undefined") return null;
   if (window.createMgbaCore) return window.createMgbaCore;
 
-  try {
-    const response = await fetch("/mgba.js", { method: "HEAD" });
-    if (!response.ok) return null;
-
-    await new Promise<void>((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "/mgba.js";
-      script.async = true;
-      script.onload = () => resolve();
-      script.onerror = () => reject(new Error("Failed to load /mgba.js"));
-      document.head.appendChild(script);
-    });
-
-    return window.createMgbaCore ?? null;
-  } catch {
+  if (!runtimeAssets.hasMgbaCore) {
     return null;
   }
+
+  await new Promise<void>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = runtimeAssets.mgbaScriptPath;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error(`Failed to load ${runtimeAssets.mgbaScriptPath}`));
+    document.head.appendChild(script);
+  });
+
+  return window.createMgbaCore ?? null;
 }

@@ -2,7 +2,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 
 const eslintConfig = [
   {
-    ignores: [".next/**", "node_modules/**", "out/**", "dist/**"],
+    ignores: [".next/**", ".open-next/**", ".wrangler/**", "cloudflare-env.d.ts", "node_modules/**", "out/**", "dist/**"],
   },
   ...nextVitals,
 ];
