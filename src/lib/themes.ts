@@ -14,8 +14,8 @@ export const themes: ThemeOption[] = [
   {
     id: "circuit",
     name: "Circuit",
-    description: "Dark glass, mint grid, arcade workbench.",
-    swatches: ["#0b0f12", "#11171b", "#66e0b5", "#f0d36b"],
+    description: "Neon arcade cabinet with cyan rails and magenta controls.",
+    swatches: ["#030712", "#0d1b3b", "#1fe7ff", "#d43bff"],
   },
   {
     id: "sakura",

@@ -83,7 +83,7 @@ export function RomUploader({ onRomReady }: RomUploaderProps) {
       <div className="upload-mark" aria-hidden="true">
         <UploadCloud size={24} />
       </div>
-      <div>
+      <div className="upload-copy">
         <h2>{t("title")}</h2>
         <p>{t("description", { size: bytesToSize(MAX_ROM_SIZE) })}</p>
       </div>
