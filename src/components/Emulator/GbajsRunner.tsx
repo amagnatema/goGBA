@@ -36,7 +36,7 @@ declare global {
   interface Window {
     MemoryView?: MemoryViewConstructor;
     SRAMSavedata?: MemoryViewConstructor;
-    __gogbaDebug?: {
+    __retropixelDebug?: {
       keypadCurrentDown?: number;
       lastButton?: GbaButton;
       lastPressed?: boolean;
@@ -92,8 +92,8 @@ function dispatchVirtualKey(button: GbaButton, pressed: boolean) {
   });
 
   window.dispatchEvent(event);
-  window.__gogbaDebug = {
-    ...window.__gogbaDebug,
+  window.__retropixelDebug = {
+    ...window.__retropixelDebug,
     lastButton: button,
     lastPressed: pressed,
     virtualKeyCode: keyCode,
@@ -114,8 +114,8 @@ function setButton(gba: GbaInstance, button: GbaButton, pressed: boolean) {
   }
 
   if (typeof window !== "undefined") {
-    window.__gogbaDebug = {
-      ...window.__gogbaDebug,
+    window.__retropixelDebug = {
+      ...window.__retropixelDebug,
       keypadCurrentDown: keypad.currentDown,
       lastButton: button,
       lastPressed: pressed,
@@ -260,8 +260,8 @@ export function GbajsRunner({ romData, onStateReady }: GbajsRunnerProps) {
       releaseButton: (button) => sendButton(gbaRef.current, button, false),
     });
     if (typeof window !== "undefined") {
-      window.__gogbaDebug = {
-        ...window.__gogbaDebug,
+      window.__retropixelDebug = {
+        ...window.__retropixelDebug,
         bridgeReady: true,
       };
     }
@@ -269,8 +269,8 @@ export function GbajsRunner({ romData, onStateReady }: GbajsRunnerProps) {
     return () => {
       setInputBridge(null);
       if (typeof window !== "undefined") {
-        window.__gogbaDebug = {
-          ...window.__gogbaDebug,
+        window.__retropixelDebug = {
+          ...window.__retropixelDebug,
           bridgeReady: false,
         };
       }
@@ -315,9 +315,9 @@ export function GbajsRunner({ romData, onStateReady }: GbajsRunnerProps) {
     }
 
     if (typeof window !== "undefined") {
-      window.__gogbaDebug = {
-        ...window.__gogbaDebug,
-        keypadCurrentDown: getKeypad(gba)?.currentDown ?? window.__gogbaDebug?.keypadCurrentDown,
+      window.__retropixelDebug = {
+        ...window.__retropixelDebug,
+        keypadCurrentDown: getKeypad(gba)?.currentDown ?? window.__retropixelDebug?.keypadCurrentDown,
         pressedButtons,
       };
     }

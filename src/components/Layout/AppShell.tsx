@@ -28,7 +28,7 @@ export function AppShell({ children }: AppShellProps) {
               G
             </span>
             <span>
-              <strong>GoGBA</strong>
+              <strong>RetroPixel</strong>
               <small>{t("brandSubtitle")}</small>
             </span>
           </Link>

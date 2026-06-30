@@ -1,6 +1,6 @@
 import type { RomFile, SaveRecord } from "@/types/emulator";
 
-const DB_NAME = "gogba-local";
+const DB_NAME = "retropixel-local";
 const DB_VERSION = 1;
 
 type StoreName = "roms" | "saves" | "states" | "screenshots";

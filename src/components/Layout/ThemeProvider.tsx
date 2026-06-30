@@ -9,7 +9,7 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-const THEME_CHANGE_EVENT = "gogba-theme-change";
+const THEME_CHANGE_EVENT = "retropixel-theme-change";
 
 function readStoredTheme(): ThemeId {
   if (typeof window === "undefined") return DEFAULT_THEME;

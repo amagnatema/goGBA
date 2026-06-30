@@ -152,7 +152,7 @@
     "core": {
       "title": "Core assets",
       "description": "mGBA WASM adapter files and fallback runtime.",
-      "body": "Place Emscripten-built mGBA artifacts at <mgbaJs></mgbaJs> and <mgbaWasm></mgbaWasm>. The loader expects <createCore></createCore> to expose the browser adapter used by the emulator layer. Until those files exist, GoGBA runs ROMs with the bundled GBA.js fallback core."
+      "body": "Place Emscripten-built mGBA artifacts at <mgbaJs></mgbaJs> and <mgbaWasm></mgbaWasm>. The loader expects <createCore></createCore> to expose the browser adapter used by the emulator layer. Until those files exist, RetroPixel runs ROMs with the bundled GBA.js fallback core."
     },
     "toggle": {
       "expand": "Expand {title}",

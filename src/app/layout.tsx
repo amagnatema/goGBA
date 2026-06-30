@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GoGBA - Browser GBA Emulator",
+  title: "RetroPixel - Browser GBA Emulator",
   description: "Play local Game Boy Advance ROMs in your browser with keyboard, touch controls, and local saves.",
   keywords: [
     "online gba emulator",

@@ -152,7 +152,7 @@
     "core": {
       "title": "코어 에셋",
       "description": "mGBA WASM 어댑터 파일과 대체 런타임.",
-      "body": "Emscripten으로 빌드한 mGBA 에셋을 <mgbaJs></mgbaJs> 및 <mgbaWasm></mgbaWasm>에 배치하세요. 로더는 에뮬레이터 계층에서 사용하는 브라우저 어댑터를 <createCore></createCore>가 노출한다고 가정합니다. 해당 파일이 있기 전까지 GoGBA는 내장 GBA.js 대체 코어로 ROM을 실행합니다."
+      "body": "Emscripten으로 빌드한 mGBA 에셋을 <mgbaJs></mgbaJs> 및 <mgbaWasm></mgbaWasm>에 배치하세요. 로더는 에뮬레이터 계층에서 사용하는 브라우저 어댑터를 <createCore></createCore>가 노출한다고 가정합니다. 해당 파일이 있기 전까지 RetroPixel는 내장 GBA.js 대체 코어로 ROM을 실행합니다."
     },
     "toggle": {
       "expand": "{title} 펼치기",

@@ -7,7 +7,7 @@ export type ThemeOption = {
   swatches: string[];
 };
 
-export const THEME_STORAGE_KEY = "gogba-theme";
+export const THEME_STORAGE_KEY = "retropixel-theme";
 export const DEFAULT_THEME: ThemeId = "circuit";
 
 export const themes: ThemeOption[] = [

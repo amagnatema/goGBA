@@ -1,4 +1,4 @@
-# GoGBA
+# RetroPixel
 
 Browser-based Game Boy Advance emulator MVP built with Next.js, TypeScript, Tailwind CSS, Zustand, and an mGBA WebAssembly adapter.
 

@@ -152,7 +152,7 @@
     "core": {
       "title": "コアアセット",
       "description": "mGBA WASM アダプターファイルとフォールバックランタイム。",
-      "body": "Emscripten でビルドした mGBA アセットを <mgbaJs></mgbaJs> と <mgbaWasm></mgbaWasm> に配置してください。ローダーは、エミュレーター層で使用するブラウザーアダプターを <createCore></createCore> が公開することを想定しています。これらのファイルが存在するまでは、GoGBA は内蔵の GBA.js フォールバックコアで ROM を実行します。"
+      "body": "Emscripten でビルドした mGBA アセットを <mgbaJs></mgbaJs> と <mgbaWasm></mgbaWasm> に配置してください。ローダーは、エミュレーター層で使用するブラウザーアダプターを <createCore></createCore> が公開することを想定しています。これらのファイルが存在するまでは、RetroPixel は内蔵の GBA.js フォールバックコアで ROM を実行します。"
     },
     "toggle": {
       "expand": "{title}を展開",

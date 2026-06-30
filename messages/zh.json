@@ -152,7 +152,7 @@
     "core": {
       "title": "核心资源",
       "description": "mGBA WASM 适配文件与备用运行时。",
-      "body": "将 Emscripten 构建的 mGBA 资源放在 <mgbaJs></mgbaJs> 和 <mgbaWasm></mgbaWasm>。加载器会期望 <createCore></createCore> 暴露模拟器层使用的浏览器适配器。在这些文件存在之前，GoGBA 会使用内置的 GBA.js 备用核心运行 ROM。"
+      "body": "将 Emscripten 构建的 mGBA 资源放在 <mgbaJs></mgbaJs> 和 <mgbaWasm></mgbaWasm>。加载器会期望 <createCore></createCore> 暴露模拟器层使用的浏览器适配器。在这些文件存在之前，RetroPixel 会使用内置的 GBA.js 备用核心运行 ROM。"
     },
     "toggle": {
       "expand": "展开{title}",
