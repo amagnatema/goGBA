@@ -28,6 +28,102 @@
       "romLoaded": "{name} loaded from local disk.",
       "storeFailed": "Could not store ROM locally: {message}",
       "storeFailedGeneric": "Could not store ROM locally."
+    },
+    "seo": {
+      "eyebrow": "Play GBA online",
+      "heading": "A browser GBA emulator built for quick local play",
+      "intro": "RetroPixel lets you play Game Boy Advance games online from local .gba files. No account is required, your ROMs stay in this browser, and save states make short sessions easy on desktop or mobile.",
+      "popular": {
+        "title": "Popular GBA games",
+        "description": "Starter pages planned for the RetroPixel GBA database.",
+        "items": {
+          "pokemonFireRed": {
+            "title": "Pokemon Fire Red Online",
+            "description": "Play the classic Kanto adventure in a browser GBA emulator."
+          },
+          "pokemonEmerald": {
+            "title": "Pokemon Emerald Online",
+            "description": "Run Hoenn-era RPG saves locally with keyboard and mobile controls."
+          },
+          "metroidFusion": {
+            "title": "Metroid Fusion Online",
+            "description": "Fast action controls for one of the sharpest GBA adventures."
+          },
+          "mother3": {
+            "title": "Mother 3 Online",
+            "description": "A focused page for the cult RPG and related play guides."
+          }
+        }
+      },
+      "categories": {
+        "title": "Game categories",
+        "description": "Browse future topic clusters by genre.",
+        "items": {
+          "rpg": "Best GBA RPG games",
+          "action": "Best GBA action games",
+          "platformer": "GBA platformer games",
+          "adventure": "GBA adventure games"
+        }
+      },
+      "guides": {
+        "title": "Latest guides",
+        "description": "Tutorials for browser-based Game Boy Advance play.",
+        "items": {
+          "saveStates": {
+            "slug": "how-to-save-game",
+            "title": "How to save GBA games",
+            "description": "Use local SRAM and instant save slots in RetroPixel."
+          },
+          "mobile": {
+            "slug": "play-gba-on-mobile",
+            "title": "Play GBA on mobile",
+            "description": "Use touch controls and browser storage on phones and tablets."
+          },
+          "importSaves": {
+            "slug": "how-to-import-save-files",
+            "title": "Import and back up saves",
+            "description": "Keep save files portable between browser sessions."
+          }
+        }
+      },
+      "how": {
+        "eyebrow": "How it works",
+        "title": "Start a local ROM in three steps",
+        "steps": [
+          {
+            "title": "Choose a .gba file",
+            "description": "Upload a legally owned ROM from your device."
+          },
+          {
+            "title": "Play in the browser",
+            "description": "RetroPixel starts the GBA core with keyboard or touch controls."
+          },
+          {
+            "title": "Save locally",
+            "description": "SRAM and save states stay in IndexedDB on this browser."
+          }
+        ]
+      },
+      "faqEyebrow": "FAQ",
+      "faqTitle": "Browser GBA emulator questions",
+      "faq": {
+        "roms": {
+          "question": "Does RetroPixel include GBA ROM downloads?",
+          "answer": "No. RetroPixel is an emulator for local .gba files and does not provide game downloads."
+        },
+        "mobile": {
+          "question": "Can I play GBA games online on mobile?",
+          "answer": "Yes. RetroPixel includes touch controls and stores saves locally in the mobile browser."
+        },
+        "saves": {
+          "question": "Where are my GBA save states stored?",
+          "answer": "Save states and SRAM are stored in IndexedDB on the browser you are using."
+        },
+        "install": {
+          "question": "Do I need to install a Game Boy Advance emulator?",
+          "answer": "No installation is required. RetroPixel runs the emulator in a modern web browser."
+        }
+      }
     }
   },
   "Uploader": {

@@ -28,6 +28,102 @@
       "romLoaded": "{name} 已从本地磁盘载入。",
       "storeFailed": "无法在本地保存 ROM：{message}",
       "storeFailedGeneric": "无法在本地保存 ROM。"
+    },
+    "seo": {
+      "eyebrow": "在线游玩 GBA",
+      "heading": "为本地快速游玩而设计的浏览器 GBA 模拟器",
+      "intro": "RetroPixel 支持在浏览器中通过本地 .gba 文件游玩 Game Boy Advance 游戏。无需账号，ROM 保留在当前浏览器，本地存档与即时存档让桌面和移动端短时游玩都更方便。",
+      "popular": {
+        "title": "热门 GBA 游戏",
+        "description": "RetroPixel GBA 游戏资料库的首批规划页面。",
+        "items": {
+          "pokemonFireRed": {
+            "title": "Pokemon Fire Red 在线游玩",
+            "description": "在浏览器 GBA 模拟器中重温关都冒险。"
+          },
+          "pokemonEmerald": {
+            "title": "Pokemon Emerald 在线游玩",
+            "description": "使用键盘和移动端控制，在本地运行丰缘 RPG 存档。"
+          },
+          "metroidFusion": {
+            "title": "Metroid Fusion 在线游玩",
+            "description": "适合高速动作体验的经典 GBA 冒险。"
+          },
+          "mother3": {
+            "title": "Mother 3 在线游玩",
+            "description": "围绕这款人气 RPG 建立详情页与相关攻略。"
+          }
+        }
+      },
+      "categories": {
+        "title": "游戏分类",
+        "description": "按类型浏览未来的主题集群。",
+        "items": {
+          "rpg": "最佳 GBA RPG 游戏",
+          "action": "最佳 GBA 动作游戏",
+          "platformer": "GBA 平台跳跃游戏",
+          "adventure": "GBA 冒险游戏"
+        }
+      },
+      "guides": {
+        "title": "最新攻略",
+        "description": "面向浏览器 Game Boy Advance 游玩的教程。",
+        "items": {
+          "saveStates": {
+            "slug": "how-to-save-game",
+            "title": "如何保存 GBA 游戏",
+            "description": "在 RetroPixel 使用本地 SRAM 与即时存档槽位。"
+          },
+          "mobile": {
+            "slug": "play-gba-on-mobile",
+            "title": "在移动端玩 GBA",
+            "description": "在手机和平板上使用触控按键与浏览器存储。"
+          },
+          "importSaves": {
+            "slug": "how-to-import-save-files",
+            "title": "导入和备份存档",
+            "description": "让存档文件能在不同浏览器会话之间迁移。"
+          }
+        }
+      },
+      "how": {
+        "eyebrow": "使用方式",
+        "title": "三步启动本地 ROM",
+        "steps": [
+          {
+            "title": "选择 .gba 文件",
+            "description": "从设备上传你合法拥有的 ROM。"
+          },
+          {
+            "title": "在浏览器中游玩",
+            "description": "RetroPixel 会启动 GBA 核心，并支持键盘或触控控制。"
+          },
+          {
+            "title": "保存到本地",
+            "description": "SRAM 与即时存档会保存在当前浏览器的 IndexedDB 中。"
+          }
+        ]
+      },
+      "faqEyebrow": "FAQ",
+      "faqTitle": "浏览器 GBA 模拟器常见问题",
+      "faq": {
+        "roms": {
+          "question": "RetroPixel 提供 GBA ROM 下载吗？",
+          "answer": "不提供。RetroPixel 是面向本地 .gba 文件的模拟器，不提供游戏下载。"
+        },
+        "mobile": {
+          "question": "可以在移动端在线玩 GBA 游戏吗？",
+          "answer": "可以。RetroPixel 提供触控按键，并把存档保存在移动浏览器本地。"
+        },
+        "saves": {
+          "question": "GBA 即时存档保存在哪里？",
+          "answer": "即时存档和 SRAM 会保存在当前浏览器的 IndexedDB 中。"
+        },
+        "install": {
+          "question": "需要安装 Game Boy Advance 模拟器吗？",
+          "answer": "不需要安装。RetroPixel 可以在现代浏览器里运行模拟器。"
+        }
+      }
     }
   },
   "Uploader": {

@@ -1,17 +1,44 @@
 import type { Metadata, Viewport } from "next";
 import { getLocale } from "next-intl/server";
 import type { ReactNode } from "react";
+import { getLocaleAlternates, siteConfig } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RetroPixel - Browser GBA Emulator",
-  description: "Play local Game Boy Advance ROMs in your browser with keyboard, touch controls, and local saves.",
-  keywords: [
-    "online gba emulator",
-    "gba emulator browser",
-    "play gba online",
-    "pokemon gba online",
-  ],
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
+  title: {
+    default: "RetroPixel - Browser GBA Emulator",
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  keywords: [...siteConfig.keywords],
+  alternates: {
+    canonical: "/",
+    languages: getLocaleAlternates("/"),
+  },
+  openGraph: {
+    type: "website",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: "RetroPixel - Browser GBA Emulator",
+    description: siteConfig.description,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "RetroPixel browser GBA emulator",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RetroPixel - Browser GBA Emulator",
+    description: siteConfig.description,
+    images: ["/opengraph-image"],
+  },
+  category: "gaming",
 };
 
 export const viewport: Viewport = {
@@ -22,10 +49,31 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   const locale = await getLocale();
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   return (
     <html lang={locale}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {gaId ? (
+          <>
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${gaId}', {
+                    page_path: window.location.pathname,
+                    linker: { domains: ['${siteConfig.domain}'] }
+                  });
+                `,
+              }}
+            />
+          </>
+        ) : null}
+      </body>
     </html>
   );
 }

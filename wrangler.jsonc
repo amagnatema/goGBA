@@ -10,6 +10,9 @@
   ],
   "compatibility_date": "2026-06-25",
   "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-38WS44G1JK"
+  },
   "assets": {
     "binding": "ASSETS",
     "directory": ".open-next/assets"

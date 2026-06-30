@@ -28,6 +28,102 @@
       "romLoaded": "{name} をローカルディスクから読み込みました。",
       "storeFailed": "ROM をローカル保存できませんでした: {message}",
       "storeFailedGeneric": "ROM をローカル保存できませんでした。"
+    },
+    "seo": {
+      "eyebrow": "GBA をオンラインでプレイ",
+      "heading": "ローカルプレイをすばやく始められるブラウザー GBA エミュレーター",
+      "intro": "RetroPixel は、ローカルの .gba ファイルから Game Boy Advance ゲームをブラウザーで遊べるエミュレーターです。アカウントは不要で、ROM はこのブラウザー内に残り、ステートセーブでデスクトップでもモバイルでも短時間プレイしやすくなります。",
+      "popular": {
+        "title": "人気の GBA ゲーム",
+        "description": "RetroPixel GBA データベースで予定している最初のページです。",
+        "items": {
+          "pokemonFireRed": {
+            "title": "Pokemon Fire Red Online",
+            "description": "ブラウザー GBA エミュレーターでカントー地方の冒険をプレイ。"
+          },
+          "pokemonEmerald": {
+            "title": "Pokemon Emerald Online",
+            "description": "キーボードとモバイル操作でホウエン時代の RPG セーブをローカル実行。"
+          },
+          "metroidFusion": {
+            "title": "Metroid Fusion Online",
+            "description": "鋭い操作感の GBA アクションアドベンチャー向けページ。"
+          },
+          "mother3": {
+            "title": "Mother 3 Online",
+            "description": "カルト的 RPG と関連プレイガイドのためのページ。"
+          }
+        }
+      },
+      "categories": {
+        "title": "ゲームカテゴリ",
+        "description": "今後のトピッククラスターをジャンル別に閲覧できます。",
+        "items": {
+          "rpg": "おすすめ GBA RPG",
+          "action": "おすすめ GBA アクション",
+          "platformer": "GBA プラットフォーマー",
+          "adventure": "GBA アドベンチャー"
+        }
+      },
+      "guides": {
+        "title": "最新ガイド",
+        "description": "ブラウザーで Game Boy Advance を遊ぶためのチュートリアル。",
+        "items": {
+          "saveStates": {
+            "slug": "how-to-save-game",
+            "title": "GBA ゲームを保存する方法",
+            "description": "RetroPixel でローカル SRAM とステートスロットを使います。"
+          },
+          "mobile": {
+            "slug": "play-gba-on-mobile",
+            "title": "モバイルで GBA をプレイ",
+            "description": "スマートフォンやタブレットでタッチ操作とブラウザー保存を使います。"
+          },
+          "importSaves": {
+            "slug": "how-to-import-save-files",
+            "title": "セーブのインポートとバックアップ",
+            "description": "ブラウザーセッション間でセーブファイルを扱いやすくします。"
+          }
+        }
+      },
+      "how": {
+        "eyebrow": "使い方",
+        "title": "ローカル ROM を 3 ステップで開始",
+        "steps": [
+          {
+            "title": ".gba ファイルを選択",
+            "description": "所有している合法的な ROM をデバイスからアップロードします。"
+          },
+          {
+            "title": "ブラウザーでプレイ",
+            "description": "RetroPixel が GBA コアを起動し、キーボードまたはタッチ操作を使えます。"
+          },
+          {
+            "title": "ローカルに保存",
+            "description": "SRAM とステートセーブはこのブラウザーの IndexedDB に保存されます。"
+          }
+        ]
+      },
+      "faqEyebrow": "FAQ",
+      "faqTitle": "ブラウザー GBA エミュレーターの質問",
+      "faq": {
+        "roms": {
+          "question": "RetroPixel は GBA ROM のダウンロードを提供していますか？",
+          "answer": "いいえ。RetroPixel はローカルの .gba ファイル用エミュレーターで、ゲームのダウンロードは提供しません。"
+        },
+        "mobile": {
+          "question": "モバイルで GBA ゲームをオンラインプレイできますか？",
+          "answer": "はい。RetroPixel はタッチ操作に対応し、セーブをモバイルブラウザー内に保存します。"
+        },
+        "saves": {
+          "question": "GBA のステートセーブはどこに保存されますか？",
+          "answer": "ステートセーブと SRAM は、使用中のブラウザーの IndexedDB に保存されます。"
+        },
+        "install": {
+          "question": "Game Boy Advance エミュレーターのインストールは必要ですか？",
+          "answer": "インストールは不要です。RetroPixel はモダンブラウザー内でエミュレーターを実行します。"
+        }
+      }
     }
   },
   "Uploader": {

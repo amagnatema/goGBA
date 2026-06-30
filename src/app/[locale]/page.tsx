@@ -1,10 +1,198 @@
+import type { Metadata } from "next";
 import { AppShell } from "@/components/Layout/AppShell";
 import { EmulatorWorkspace } from "@/components/Emulator/EmulatorWorkspace";
+import { getTranslations } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
+import { getLocalizedPath, siteConfig } from "@/lib/seo";
 
-export default function HomePage() {
+type HomePageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+const popularGameKeys = ["pokemonFireRed", "pokemonEmerald", "metroidFusion", "mother3"] as const;
+const guideKeys = ["saveStates", "mobile", "importSaves"] as const;
+const categoryKeys = ["rpg", "action", "platformer", "adventure"] as const;
+const faqKeys = ["roms", "mobile", "saves", "install"] as const;
+
+export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Home" });
+  const url = getLocalizedPath("/", locale);
+
+  return {
+    title: "RetroPixel - Browser GBA Emulator",
+    description: t("seo.intro"),
+    alternates: {
+      canonical: url,
+      languages: Object.fromEntries(routing.locales.map((appLocale) => [appLocale, getLocalizedPath("/", appLocale)])),
+    },
+    openGraph: {
+      type: "website",
+      url,
+      siteName: siteConfig.name,
+      title: "RetroPixel - Browser GBA Emulator",
+      description: t("seo.intro"),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "RetroPixel - Browser GBA Emulator",
+      description: t("seo.intro"),
+    },
+  };
+}
+
+export default async function HomePage({ params }: HomePageProps) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Home" });
+  const pageUrl = getLocalizedPath("/", locale);
+  const alternateUrls = Object.fromEntries(routing.locales.map((appLocale) => [appLocale, getLocalizedPath("/", appLocale)]));
+  const faqItems = faqKeys.map((key) => ({
+    question: t(`seo.faq.${key}.question`),
+    answer: t(`seo.faq.${key}.answer`),
+  }));
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      description: siteConfig.description,
+      inLanguage: locale,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${siteConfig.url}/library?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      logo: `${siteConfig.url}/opengraph-image`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: t("title"),
+      url: pageUrl,
+      description: t("seo.intro"),
+      inLanguage: locale,
+      isPartOf: {
+        "@type": "WebSite",
+        name: siteConfig.name,
+        url: siteConfig.url,
+      },
+      alternateName: Object.values(alternateUrls),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ];
+
   return (
     <AppShell>
       <EmulatorWorkspace />
+      <section className="seo-content" aria-labelledby="seo-heading">
+        <div className="seo-intro">
+          <p className="eyebrow">{t("seo.eyebrow")}</p>
+          <h2 id="seo-heading">{t("seo.heading")}</h2>
+          <p>{t("seo.intro")}</p>
+        </div>
+
+        <div className="seo-grid seo-grid-three">
+          <section className="seo-panel" aria-labelledby="popular-games-heading">
+            <div className="panel-heading">
+              <div>
+                <h3 id="popular-games-heading">{t("seo.popular.title")}</h3>
+                <p>{t("seo.popular.description")}</p>
+              </div>
+            </div>
+            <div className="seo-link-grid">
+              {popularGameKeys.map((key) => (
+                <Link className="seo-link-card" href="/library" key={key}>
+                  <strong>{t(`seo.popular.items.${key}.title`)}</strong>
+                  <span>{t(`seo.popular.items.${key}.description`)}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <section className="seo-panel" aria-labelledby="categories-heading">
+            <div className="panel-heading">
+              <div>
+                <h3 id="categories-heading">{t("seo.categories.title")}</h3>
+                <p>{t("seo.categories.description")}</p>
+              </div>
+            </div>
+            <div className="seo-chip-list">
+              {categoryKeys.map((key) => (
+                <Link href="/library" key={key}>
+                  {t(`seo.categories.items.${key}`)}
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <section className="seo-panel" aria-labelledby="guides-heading">
+            <div className="panel-heading">
+              <div>
+                <h3 id="guides-heading">{t("seo.guides.title")}</h3>
+                <p>{t("seo.guides.description")}</p>
+              </div>
+            </div>
+            <div className="seo-link-grid compact">
+              {guideKeys.map((key) => (
+                <Link className="seo-link-card" href="/settings" key={key}>
+                  <strong>{t(`seo.guides.items.${key}.title`)}</strong>
+                  <span>{t(`seo.guides.items.${key}.description`)}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <section className="seo-panel how-panel" aria-labelledby="how-heading">
+          <div>
+            <p className="eyebrow">{t("seo.how.eyebrow")}</p>
+            <h3 id="how-heading">{t("seo.how.title")}</h3>
+          </div>
+          <ol className="how-list">
+            {[0, 1, 2].map((index) => (
+              <li key={index}>
+                <strong>{t(`seo.how.steps.${index}.title`)}</strong>
+                <span>{t(`seo.how.steps.${index}.description`)}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="seo-panel faq-panel" aria-labelledby="faq-heading">
+          <div>
+            <p className="eyebrow">{t("seo.faqEyebrow")}</p>
+            <h3 id="faq-heading">{t("seo.faqTitle")}</h3>
+          </div>
+          <div className="faq-list">
+            {faqItems.map((item) => (
+              <details key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </AppShell>
   );
 }

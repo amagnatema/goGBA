@@ -52,6 +52,16 @@ npm run dev
 
 Then open `http://localhost:3000`.
 
+## Analytics
+
+Google Analytics 4 is wired through `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
+
+```text
+NEXT_PUBLIC_GA_MEASUREMENT_ID=G-38WS44G1JK
+```
+
+Google Search Console ownership is verified through the domain provider / DNS record for `retropixel.cc`.
+
 ## Cloudflare Deployment Cache
 
 In Cloudflare, enable compression for the zone:
