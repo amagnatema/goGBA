@@ -22,25 +22,27 @@ export function AppShell({ children }: AppShellProps) {
         {t("skipNav")}
       </a>
       <div className="app-shell">
-        <aside className="side-nav" aria-label={t("navigation.ariaLabel")}>
-          <Link className="brand" href="/">
-            <span className="brand-mark" aria-hidden="true">
-              G
-            </span>
-            <span>
-              <strong>RetroPixel</strong>
-              <small>{t("brandSubtitle")}</small>
-            </span>
-          </Link>
-          <nav>
+        <header className="site-header">
+          <div className="site-header-inner">
+            <Link className="brand" href="/">
+              <span className="brand-mark" aria-hidden="true">
+                G
+              </span>
+              <span>
+                <strong>RetroPixel</strong>
+                <small>{t("brandSubtitle")}</small>
+              </span>
+            </Link>
+            <nav className="top-nav" aria-label={t("navigation.ariaLabel")}>
             {navItems.map((item) => (
               <Link className="nav-link" key={item.href} href={item.href}>
                 <item.icon size={18} aria-hidden="true" />
                 {t(`navigation.${item.labelKey}`)}
               </Link>
             ))}
-          </nav>
-        </aside>
+            </nav>
+          </div>
+        </header>
         <main id="main" className="app-main">
           {children}
         </main>

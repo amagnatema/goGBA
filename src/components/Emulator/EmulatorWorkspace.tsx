@@ -60,11 +60,11 @@ export function EmulatorWorkspace() {
       </section>
 
       <div className="workspace-grid">
-        <div className="left-rail">
+        <EmulatorCanvas />
+        <div className="support-panels">
           <RomUploader onRomReady={handleRomReady} />
           <RecentRoms />
         </div>
-        <EmulatorCanvas />
       </div>
     </div>
   );

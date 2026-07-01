@@ -4,13 +4,19 @@ import { EmulatorWorkspace } from "@/components/Emulator/EmulatorWorkspace";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import { getGamePath } from "@/lib/games";
 import { getLocalizedPath, siteConfig } from "@/lib/seo";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
 };
 
-const popularGameKeys = ["pokemonFireRed", "pokemonEmerald", "metroidFusion", "mother3"] as const;
+const popularGameLinks = [
+  { key: "pokemonFireRed", slug: "pokemon-fire-red" },
+  { key: "pokemonEmerald", slug: "pokemon-emerald" },
+  { key: "metroidFusion", slug: "metroid-fusion" },
+  { key: "mother3", slug: "mother-3" },
+] as const;
 const guideKeys = ["saveStates", "mobile", "importSaves"] as const;
 const categoryKeys = ["rpg", "action", "platformer", "adventure"] as const;
 const faqKeys = ["roms", "mobile", "saves", "install"] as const;
@@ -105,7 +111,6 @@ export default async function HomePage({ params }: HomePageProps) {
       <EmulatorWorkspace />
       <section className="seo-content" aria-labelledby="seo-heading">
         <div className="seo-intro">
-          <p className="eyebrow">{t("seo.eyebrow")}</p>
           <h2 id="seo-heading">{t("seo.heading")}</h2>
           <p>{t("seo.intro")}</p>
         </div>
@@ -119,10 +124,10 @@ export default async function HomePage({ params }: HomePageProps) {
               </div>
             </div>
             <div className="seo-link-grid">
-              {popularGameKeys.map((key) => (
-                <Link className="seo-link-card" href="/library" key={key}>
-                  <strong>{t(`seo.popular.items.${key}.title`)}</strong>
-                  <span>{t(`seo.popular.items.${key}.description`)}</span>
+              {popularGameLinks.map((game) => (
+                <Link className="seo-link-card" href={getGamePath(game.slug)} key={game.key}>
+                  <strong>{t(`seo.popular.items.${game.key}.title`)}</strong>
+                  <span>{t(`seo.popular.items.${game.key}.description`)}</span>
                 </Link>
               ))}
             </div>
@@ -164,7 +169,6 @@ export default async function HomePage({ params }: HomePageProps) {
 
         <section className="seo-panel how-panel" aria-labelledby="how-heading">
           <div>
-            <p className="eyebrow">{t("seo.how.eyebrow")}</p>
             <h3 id="how-heading">{t("seo.how.title")}</h3>
           </div>
           <ol className="how-list">
@@ -179,7 +183,6 @@ export default async function HomePage({ params }: HomePageProps) {
 
         <section className="seo-panel faq-panel" aria-labelledby="faq-heading">
           <div>
-            <p className="eyebrow">{t("seo.faqEyebrow")}</p>
             <h3 id="faq-heading">{t("seo.faqTitle")}</h3>
           </div>
           <div className="faq-list">

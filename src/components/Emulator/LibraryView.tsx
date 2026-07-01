@@ -95,7 +95,7 @@ export function LibraryView() {
 
   return (
     <div className="library-view">
-      <section className="page-heading library-heading">
+      <section className="library-heading">
         <div>
           <p className="eyebrow">{t("eyebrow")}</p>
           <h1>{t("title")}</h1>
