@@ -22,10 +22,6 @@ export const staticSeoPaths = ["/", "/emulator", "/games", "/library", "/setting
 export function getLocalizedPath(path: string, locale: string) {
   const normalizedPath = path === "/" ? "" : path;
 
-  if (locale === routing.defaultLocale) {
-    return `${siteConfig.url}${normalizedPath || "/"}`;
-  }
-
   return `${siteConfig.url}/${locale}${normalizedPath}`;
 }
 

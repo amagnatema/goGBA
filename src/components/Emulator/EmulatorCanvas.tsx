@@ -37,7 +37,6 @@ export function EmulatorCanvas() {
   const pressedButtons = useEmulatorStore((state) => state.pressedButtons);
   const setCore = useEmulatorStore((state) => state.setCore);
   const setStatus = useEmulatorStore((state) => state.setStatus);
-  const setScale = useEmulatorStore((state) => state.setScale);
   const setMessage = useEmulatorStore((state) => state.setMessage);
   const setError = useEmulatorStore((state) => state.setError);
 
@@ -224,40 +223,40 @@ export function EmulatorCanvas() {
             <span>{t(`status.${status}`)}</span>
           </div>
           <div className="toolbar-actions">
-            {[1, 2, 3, "fit"].map((value) => (
-              <button
-                type="button"
-                key={value}
-                className={`segmented-button ${scale === value ? "active" : ""}`}
-                onClick={() => setScale(value as 1 | 2 | 3 | "fit")}
-              >
-                {value === "fit" ? t("fit") : `${value}x`}
-              </button>
-            ))}
+            <span className="toolbar-scale-label">{t("fit")}</span>
             <button type="button" className="icon-button" aria-label={t("fullscreen")} onClick={toggleFullscreen}>
               <Maximize2 size={16} />
             </button>
           </div>
         </div>
 
-        <div ref={stageRef} className={`screen-stage scale-${scale}`}>
-          {runtime === "gbajs" && activeRom ? (
-            <GbajsRunner
-              romData={activeRom.data}
-              onStateReady={(api) => {
-                gbajsStateApiRef.current = api;
-              }}
-            />
-          ) : (
-            <canvas ref={canvasRef} className="gba-screen" aria-label={t("videoOutput")} />
-          )}
-          {!activeRom ? (
-            <div className="screen-empty">
-              <strong>{t("noRomTitle")}</strong>
-              <span>{t("noRomDescription")}</span>
+        <div className="handheld-shell" aria-label={t("videoOutput")}>
+          <div className="handheld-body">
+            <div ref={stageRef} className={`screen-stage scale-${scale}`}>
+              {runtime === "gbajs" && activeRom ? (
+                <GbajsRunner
+                  romData={activeRom.data}
+                  onStateReady={(api) => {
+                    gbajsStateApiRef.current = api;
+                  }}
+                />
+              ) : (
+                <canvas ref={canvasRef} className="gba-screen" aria-label={t("videoOutput")} />
+              )}
+              {!activeRom ? (
+                <div className="screen-empty">
+                  <strong>{t("noRomTitle")}</strong>
+                  <span>{t("noRomDescription")}</span>
+                </div>
+              ) : null}
+              {isBooting ? <div className="screen-empty">{t("booting")}</div> : null}
             </div>
-          ) : null}
-          {isBooting ? <div className="screen-empty">{t("booting")}</div> : null}
+            <span className="handheld-logo" aria-hidden="true">
+              GAME BOY ADVANCE
+            </span>
+            <span className={`power-light ${status}`} aria-hidden="true" />
+            <MobileControls />
+          </div>
         </div>
 
         <div className="runtime-bar">
@@ -281,7 +280,6 @@ export function EmulatorCanvas() {
         </div>
       </section>
 
-      <MobileControls />
     </div>
   );
 }

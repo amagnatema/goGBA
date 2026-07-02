@@ -220,7 +220,6 @@ export function MobileControls() {
               button={item.button}
               className={`control-button ${item.className}`}
               ariaLabel={t(item.label.toLowerCase())}
-              dataLabel={t(item.label.toLowerCase()).toUpperCase()}
             />
           ))}
         </div>

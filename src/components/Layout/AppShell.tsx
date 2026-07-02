@@ -8,7 +8,7 @@ type AppShellProps = {
 };
 
 const navItems = [
-  { href: "/", labelKey: "emulator", icon: Gamepad2 },
+  { href: "/emulator", labelKey: "emulator", icon: Gamepad2 },
   { href: "/library", labelKey: "library", icon: Library },
   { href: "/settings", labelKey: "settings", icon: Settings },
 ] as const;

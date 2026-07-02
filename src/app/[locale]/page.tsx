@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/Layout/AppShell";
-import { EmulatorWorkspace } from "@/components/Emulator/EmulatorWorkspace";
+import { HomeEntry } from "@/components/Home/HomeEntry";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
@@ -108,7 +108,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <AppShell>
-      <EmulatorWorkspace />
+      <HomeEntry />
       <section className="seo-content" aria-labelledby="seo-heading">
         <div className="seo-intro">
           <h2 id="seo-heading">{t("seo.heading")}</h2>

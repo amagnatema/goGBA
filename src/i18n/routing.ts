@@ -14,7 +14,7 @@ export const localeLabels: Record<AppLocale, string> = {
 export const routing = defineRouting({
   locales,
   defaultLocale: "en",
-  localePrefix: "as-needed",
+  localePrefix: "always",
 });
 
 export function isAppLocale(value: string): value is AppLocale {

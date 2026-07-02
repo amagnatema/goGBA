@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { Cpu, Database, Gauge, Volume2 } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { EmulatorCanvas } from "@/components/Emulator/EmulatorCanvas";
 import { RomUploader } from "@/components/Upload/RomUploader";
@@ -9,13 +8,6 @@ import { localStorageService } from "@/services/storage";
 import { useEmulatorStore } from "@/store/emulatorStore";
 import { useGameStore } from "@/store/gameStore";
 import type { RomFile } from "@/types/emulator";
-
-const metrics = [
-  { labelKey: "video", value: "240 x 160", icon: Gauge },
-  { labelKey: "audio", value: "WebAudio", icon: Volume2 },
-  { labelKey: "core", value: "mGBA / GBA.js", icon: Cpu },
-  { labelKey: "saves", value: "IndexedDB", icon: Database },
-] as const;
 
 export function EmulatorWorkspace() {
   const t = useTranslations("Home");
@@ -42,23 +34,7 @@ export function EmulatorWorkspace() {
   };
 
   return (
-    <div className="workspace">
-      <section className="page-heading">
-        <div>
-          <p className="eyebrow">{t("eyebrow")}</p>
-          <h1>{t("title")}</h1>
-        </div>
-        <div className="metric-strip" aria-label={t("runtimeCapabilities")}>
-          {metrics.map((metric) => (
-            <div className="metric" key={metric.labelKey}>
-              <metric.icon size={16} aria-hidden="true" />
-              <span>{t(`metrics.${metric.labelKey}`)}</span>
-              <strong>{metric.value}</strong>
-            </div>
-          ))}
-        </div>
-      </section>
-
+    <div className="workspace emulator-page">
       <div className="workspace-grid">
         <EmulatorCanvas />
         <div className="support-panels">

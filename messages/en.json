@@ -9,10 +9,40 @@
       "settings": "Settings"
     }
   },
+  "OpenGraph": {
+    "subtitle": "Browser-based Game Boy Advance emulator",
+    "title": "Play GBA Games Online",
+    "description": "Load local .gba ROMs in your browser with keyboard controls, mobile controls, and local save states."
+  },
   "Home": {
     "eyebrow": "MVP emulator",
     "title": "Play GBA ROMs in the browser",
     "runtimeCapabilities": "Runtime capabilities",
+    "hero": {
+      "subtitle": "Experience retro gaming instantly in your browser with local saves, fast controls, and a library built around discovery.",
+      "startPlaying": "Start Playing",
+      "browseGames": "Browse Games",
+      "featuredGame": "Featured Game",
+      "featuredTitle": "Pokemon Fire Red",
+      "featuredDescription": "Classic Kanto adventure, ready for local browser play.",
+      "featuredGamesAria": "Featured GBA games",
+      "popularGamesAria": "Popular games",
+      "collection": "{genre} collection",
+      "featuredGames": {
+        "pokemonFireRed": {
+          "title": "Pokemon Fire Red",
+          "genre": "RPG"
+        },
+        "marioKart": {
+          "title": "Mario Kart",
+          "genre": "Racing"
+        },
+        "metroidFusion": {
+          "title": "Metroid Fusion",
+          "genre": "Action adventure"
+        }
+      }
+    },
     "metrics": {
       "video": "Video",
       "audio": "Audio",
@@ -28,6 +58,10 @@
       "romLoaded": "{name} loaded from local disk.",
       "storeFailed": "Could not store ROM locally: {message}",
       "storeFailedGeneric": "Could not store ROM locally."
+    },
+    "emulatorPage": {
+      "metaTitle": "RetroPixel Emulator - Play Local GBA ROMs",
+      "metaDescription": "Load a local .gba file into the RetroPixel browser emulator with keyboard controls, touch controls, and local save support."
     },
     "seo": {
       "eyebrow": "Play GBA online",
@@ -229,6 +263,41 @@
     "tooLarge": "ROM must be {size} or smaller.",
     "readFailed": "Failed to read ROM.",
     "empty": "No ROMs yet. Import a local .gba file on the right."
+  },
+  "Games": {
+    "meta": {
+      "title": "Popular GBA Games Online",
+      "description": "Browse popular Game Boy Advance games with RetroPixel pages for browser play, local saves, controls, FAQs, and SEO-friendly game details."
+    },
+    "eyebrow": "GBA library",
+    "title": "Popular GBA games online",
+    "description": "Browse popular Game Boy Advance games, then open a focused page with play notes, local save guidance, FAQs, and structured data."
+  },
+  "GameDetail": {
+    "openEmulator": "Open emulator",
+    "detailsAria": "{title} details",
+    "facts": {
+      "publisher": "Publisher",
+      "developer": "Developer",
+      "players": "Players",
+      "difficulty": "Difficulty"
+    },
+    "highlights": {
+      "eyebrow": "Highlights",
+      "title": "Why play {title} in RetroPixel"
+    },
+    "howTo": {
+      "eyebrow": "How to play",
+      "title": "Start {title} online"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "{title} questions"
+    },
+    "structuredData": {
+      "howToName": "How to play {title} online",
+      "howToDescription": "Load {title} in RetroPixel with a local GBA file and browser saves."
+    }
   },
   "Settings": {
     "eyebrow": "Settings",

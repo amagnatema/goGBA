@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { games, getGamePath } from "@/lib/games";
 import { getLocalizedPath, siteConfig } from "@/lib/seo";
+import { getTranslations } from "next-intl/server";
 
 type GamesPageProps = {
   params: Promise<{ locale: string }>;
@@ -11,11 +12,11 @@ type GamesPageProps = {
 
 export async function generateMetadata({ params }: GamesPageProps): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Games" });
   const path = "/games";
   const url = getLocalizedPath(path, locale);
-  const title = "Popular GBA Games Online";
-  const description =
-    "Browse popular Game Boy Advance games with RetroPixel pages for browser play, local saves, controls, FAQs, and SEO-friendly game details.";
+  const title = t("meta.title");
+  const description = t("meta.description");
 
   return {
     title,
@@ -41,13 +42,13 @@ export async function generateMetadata({ params }: GamesPageProps): Promise<Meta
 
 export default async function GamesPage({ params }: GamesPageProps) {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Games" });
   const pageUrl = getLocalizedPath("/games", locale);
-  const description =
-    "Browse popular Game Boy Advance games, then open a focused page with play notes, local save guidance, FAQs, and structured data.";
+  const description = t("description");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Popular GBA Games Online",
+    name: t("meta.title"),
     url: pageUrl,
     description,
     inLanguage: locale,
@@ -71,8 +72,8 @@ export default async function GamesPage({ params }: GamesPageProps) {
     <AppShell>
       <section className="seo-content games-directory" aria-labelledby="games-heading">
         <div className="seo-intro">
-          <p className="eyebrow">GBA library</p>
-          <h1 id="games-heading">Popular GBA games online</h1>
+          <p className="eyebrow">{t("eyebrow")}</p>
+          <h1 id="games-heading">{t("title")}</h1>
           <p>{description}</p>
         </div>
 

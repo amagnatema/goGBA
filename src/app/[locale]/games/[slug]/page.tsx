@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { games, getGameBySlug, getGamePath } from "@/lib/games";
 import { getLocalizedPath, siteConfig } from "@/lib/seo";
+import { getTranslations } from "next-intl/server";
 
 type GamePageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -50,6 +51,7 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
 
 export default async function GamePage({ params }: GamePageProps) {
   const { locale, slug } = await params;
+  const t = await getTranslations({ locale, namespace: "GameDetail" });
   const game = getGameBySlug(slug);
 
   if (!game) {
@@ -98,8 +100,8 @@ export default async function GamePage({ params }: GamePageProps) {
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      name: `How to play ${game.title} online`,
-      description: `Load ${game.title} in RetroPixel with a local GBA file and browser saves.`,
+      name: t("structuredData.howToName", { title: game.title }),
+      description: t("structuredData.howToDescription", { title: game.title }),
       step: game.howToPlay.map((step, index) => ({
         "@type": "HowToStep",
         position: index + 1,
@@ -118,33 +120,33 @@ export default async function GamePage({ params }: GamePageProps) {
             <p>{game.description}</p>
           </div>
           <Link className="primary-button game-play-link" href="/">
-            Open emulator
+            {t("openEmulator")}
           </Link>
         </header>
 
-        <dl className="game-facts" aria-label={`${game.title} details`}>
+        <dl className="game-facts" aria-label={t("detailsAria", { title: game.title })}>
           <div>
-            <dt>Publisher</dt>
+            <dt>{t("facts.publisher")}</dt>
             <dd>{game.publisher}</dd>
           </div>
           <div>
-            <dt>Developer</dt>
+            <dt>{t("facts.developer")}</dt>
             <dd>{game.developer}</dd>
           </div>
           <div>
-            <dt>Players</dt>
+            <dt>{t("facts.players")}</dt>
             <dd>{game.players}</dd>
           </div>
           <div>
-            <dt>Difficulty</dt>
+            <dt>{t("facts.difficulty")}</dt>
             <dd>{game.difficulty}</dd>
           </div>
         </dl>
 
         <section className="seo-panel game-section" aria-labelledby="highlights-heading">
           <div>
-            <p className="eyebrow">Highlights</p>
-            <h2 id="highlights-heading">Why play {game.shortTitle} in RetroPixel</h2>
+            <p className="eyebrow">{t("highlights.eyebrow")}</p>
+            <h2 id="highlights-heading">{t("highlights.title", { title: game.shortTitle })}</h2>
           </div>
           <ul className="game-list">
             {game.highlights.map((highlight) => (
@@ -155,8 +157,8 @@ export default async function GamePage({ params }: GamePageProps) {
 
         <section className="seo-panel game-section" aria-labelledby="play-heading">
           <div>
-            <p className="eyebrow">How to play</p>
-            <h2 id="play-heading">Start {game.shortTitle} online</h2>
+            <p className="eyebrow">{t("howTo.eyebrow")}</p>
+            <h2 id="play-heading">{t("howTo.title", { title: game.shortTitle })}</h2>
           </div>
           <ol className="game-steps">
             {game.howToPlay.map((step, index) => (
@@ -170,8 +172,8 @@ export default async function GamePage({ params }: GamePageProps) {
 
         <section className="seo-panel faq-panel" aria-labelledby="game-faq-heading">
           <div>
-            <p className="eyebrow">FAQ</p>
-            <h2 id="game-faq-heading">{game.shortTitle} questions</h2>
+            <p className="eyebrow">{t("faq.eyebrow")}</p>
+            <h2 id="game-faq-heading">{t("faq.title", { title: game.shortTitle })}</h2>
           </div>
           <div className="faq-list">
             {game.faqs.map((item) => (

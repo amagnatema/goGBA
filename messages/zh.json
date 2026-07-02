@@ -9,10 +9,40 @@
       "settings": "设置"
     }
   },
+  "OpenGraph": {
+    "subtitle": "基于浏览器的 Game Boy Advance 模拟器",
+    "title": "在线游玩 GBA 游戏",
+    "description": "在浏览器中载入本地 .gba ROM，支持键盘控制、移动端触控和本地即时存档。"
+  },
   "Home": {
     "eyebrow": "MVP 模拟器",
     "title": "在浏览器里游玩 GBA ROM",
     "runtimeCapabilities": "运行能力",
+    "hero": {
+      "subtitle": "在浏览器里即时体验复古游戏，支持本地存档、快速控制，以及围绕发现构建的游戏库。",
+      "startPlaying": "开始游玩",
+      "browseGames": "浏览游戏",
+      "featuredGame": "精选游戏",
+      "featuredTitle": "Pokemon Fire Red",
+      "featuredDescription": "经典关都冒险，已准备好在本地浏览器中游玩。",
+      "featuredGamesAria": "精选 GBA 游戏",
+      "popularGamesAria": "热门游戏",
+      "collection": "{genre}合集",
+      "featuredGames": {
+        "pokemonFireRed": {
+          "title": "Pokemon Fire Red",
+          "genre": "RPG"
+        },
+        "marioKart": {
+          "title": "Mario Kart",
+          "genre": "竞速"
+        },
+        "metroidFusion": {
+          "title": "Metroid Fusion",
+          "genre": "动作冒险"
+        }
+      }
+    },
     "metrics": {
       "video": "视频",
       "audio": "音频",
@@ -28,6 +58,10 @@
       "romLoaded": "{name} 已从本地磁盘载入。",
       "storeFailed": "无法在本地保存 ROM：{message}",
       "storeFailedGeneric": "无法在本地保存 ROM。"
+    },
+    "emulatorPage": {
+      "metaTitle": "RetroPixel 模拟器 - 游玩本地 GBA ROM",
+      "metaDescription": "在 RetroPixel 浏览器模拟器中载入本地 .gba 文件，支持键盘控制、触控按键和本地存档。"
     },
     "seo": {
       "eyebrow": "在线游玩 GBA",
@@ -229,6 +263,41 @@
     "tooLarge": "ROM 必须小于或等于 {size}。",
     "readFailed": "读取 ROM 失败。",
     "empty": "还没有 ROM。可以在右侧导入一个本地 .gba 文件。"
+  },
+  "Games": {
+    "meta": {
+      "title": "热门 GBA 游戏在线游玩",
+      "description": "浏览热门 Game Boy Advance 游戏页面，了解浏览器游玩、本地存档、控制、FAQ 和适合 SEO 的游戏详情。"
+    },
+    "eyebrow": "GBA 游戏库",
+    "title": "热门 GBA 游戏在线游玩",
+    "description": "浏览热门 Game Boy Advance 游戏，并打开包含游玩说明、本地存档指引、FAQ 与结构化数据的详情页。"
+  },
+  "GameDetail": {
+    "openEmulator": "打开模拟器",
+    "detailsAria": "{title} 详情",
+    "facts": {
+      "publisher": "发行商",
+      "developer": "开发商",
+      "players": "玩家人数",
+      "difficulty": "难度"
+    },
+    "highlights": {
+      "eyebrow": "亮点",
+      "title": "为什么用 RetroPixel 玩 {title}"
+    },
+    "howTo": {
+      "eyebrow": "如何游玩",
+      "title": "在线启动 {title}"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "{title} 常见问题"
+    },
+    "structuredData": {
+      "howToName": "如何在线游玩 {title}",
+      "howToDescription": "在 RetroPixel 中通过本地 GBA 文件和浏览器存档载入 {title}。"
+    }
   },
   "Settings": {
     "eyebrow": "设置",

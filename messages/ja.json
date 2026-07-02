@@ -9,10 +9,40 @@
       "settings": "設定"
     }
   },
+  "OpenGraph": {
+    "subtitle": "ブラウザーベースの Game Boy Advance エミュレーター",
+    "title": "GBA ゲームをオンラインでプレイ",
+    "description": "ローカルの .gba ROM をブラウザーで読み込み、キーボード操作、モバイル操作、ローカルステートセーブを使えます。"
+  },
   "Home": {
     "eyebrow": "MVP エミュレーター",
     "title": "ブラウザーで GBA ROM をプレイ",
     "runtimeCapabilities": "実行機能",
+    "hero": {
+      "subtitle": "ローカルセーブ、素早い操作、発見しやすいライブラリで、レトロゲームをブラウザーですぐに楽しめます。",
+      "startPlaying": "プレイ開始",
+      "browseGames": "ゲームを見る",
+      "featuredGame": "注目ゲーム",
+      "featuredTitle": "Pokemon Fire Red",
+      "featuredDescription": "カントー地方のクラシックな冒険を、ローカルブラウザーですぐにプレイできます。",
+      "featuredGamesAria": "注目の GBA ゲーム",
+      "popularGamesAria": "人気ゲーム",
+      "collection": "{genre} コレクション",
+      "featuredGames": {
+        "pokemonFireRed": {
+          "title": "Pokemon Fire Red",
+          "genre": "RPG"
+        },
+        "marioKart": {
+          "title": "Mario Kart",
+          "genre": "レーシング"
+        },
+        "metroidFusion": {
+          "title": "Metroid Fusion",
+          "genre": "アクションアドベンチャー"
+        }
+      }
+    },
     "metrics": {
       "video": "映像",
       "audio": "音声",
@@ -28,6 +58,10 @@
       "romLoaded": "{name} をローカルディスクから読み込みました。",
       "storeFailed": "ROM をローカル保存できませんでした: {message}",
       "storeFailedGeneric": "ROM をローカル保存できませんでした。"
+    },
+    "emulatorPage": {
+      "metaTitle": "RetroPixel エミュレーター - ローカル GBA ROM をプレイ",
+      "metaDescription": "RetroPixel のブラウザーエミュレーターでローカル .gba ファイルを読み込み、キーボード操作、タッチ操作、ローカルセーブを使えます。"
     },
     "seo": {
       "eyebrow": "GBA をオンラインでプレイ",
@@ -229,6 +263,41 @@
     "tooLarge": "ROM は {size} 以下である必要があります。",
     "readFailed": "ROM の読み込みに失敗しました。",
     "empty": "ROM はまだありません。右側からローカル .gba ファイルを追加できます。"
+  },
+  "Games": {
+    "meta": {
+      "title": "人気の GBA ゲームをオンラインでプレイ",
+      "description": "ブラウザープレイ、ローカルセーブ、操作、FAQ、SEO 向けゲーム詳細を備えた RetroPixel の人気 Game Boy Advance ゲームページを閲覧できます。"
+    },
+    "eyebrow": "GBA ライブラリ",
+    "title": "人気の GBA ゲームをオンラインでプレイ",
+    "description": "人気の Game Boy Advance ゲームを閲覧し、プレイメモ、ローカルセーブ案内、FAQ、構造化データを備えた詳細ページを開けます。"
+  },
+  "GameDetail": {
+    "openEmulator": "エミュレーターを開く",
+    "detailsAria": "{title} の詳細",
+    "facts": {
+      "publisher": "発売元",
+      "developer": "開発元",
+      "players": "プレイヤー数",
+      "difficulty": "難易度"
+    },
+    "highlights": {
+      "eyebrow": "ハイライト",
+      "title": "RetroPixel で {title} を遊ぶ理由"
+    },
+    "howTo": {
+      "eyebrow": "遊び方",
+      "title": "{title} をオンラインで開始"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "{title} の質問"
+    },
+    "structuredData": {
+      "howToName": "{title} をオンラインで遊ぶ方法",
+      "howToDescription": "ローカルの GBA ファイルとブラウザーセーブを使って、RetroPixel で {title} を読み込みます。"
+    }
   },
   "Settings": {
     "eyebrow": "設定",

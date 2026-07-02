@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/seo";
+import enMessages from "../../messages/en.json";
 
 export const size = {
   width: 1200,
@@ -7,6 +8,8 @@ export const size = {
 };
 
 export const contentType = "image/png";
+
+const og = enMessages.OpenGraph;
 
 export default function Image() {
   return new ImageResponse(
@@ -44,15 +47,15 @@ export default function Image() {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <div style={{ color: "#1fe7ff", fontSize: 28, fontWeight: 700 }}>{siteConfig.domain}</div>
-            <div style={{ color: "#90a4cf", fontSize: 24 }}>Browser-based Game Boy Advance emulator</div>
+            <div style={{ color: "#90a4cf", fontSize: 24 }}>{og.subtitle}</div>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ maxWidth: 940, fontSize: 82, fontWeight: 900, lineHeight: 0.95 }}>
-            Play GBA Games Online
+            {og.title}
           </div>
           <div style={{ maxWidth: 840, color: "#c6d7ff", fontSize: 32, lineHeight: 1.25 }}>
-            Load local .gba ROMs in your browser with keyboard controls, mobile controls, and local save states.
+            {og.description}
           </div>
         </div>
       </div>

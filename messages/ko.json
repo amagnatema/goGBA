@@ -9,10 +9,40 @@
       "settings": "설정"
     }
   },
+  "OpenGraph": {
+    "subtitle": "브라우저 기반 Game Boy Advance 에뮬레이터",
+    "title": "GBA 게임 온라인 플레이",
+    "description": "브라우저에서 로컬 .gba ROM을 불러오고 키보드 컨트롤, 모바일 컨트롤, 로컬 상태 저장을 사용하세요."
+  },
   "Home": {
     "eyebrow": "MVP 에뮬레이터",
     "title": "브라우저에서 GBA ROM 플레이",
     "runtimeCapabilities": "런타임 기능",
+    "hero": {
+      "subtitle": "로컬 세이브, 빠른 컨트롤, 발견 중심 라이브러리로 브라우저에서 레트로 게임을 바로 즐기세요.",
+      "startPlaying": "플레이 시작",
+      "browseGames": "게임 둘러보기",
+      "featuredGame": "추천 게임",
+      "featuredTitle": "Pokemon Fire Red",
+      "featuredDescription": "클래식 관동 모험을 로컬 브라우저 플레이로 바로 즐길 수 있습니다.",
+      "featuredGamesAria": "추천 GBA 게임",
+      "popularGamesAria": "인기 게임",
+      "collection": "{genre} 컬렉션",
+      "featuredGames": {
+        "pokemonFireRed": {
+          "title": "Pokemon Fire Red",
+          "genre": "RPG"
+        },
+        "marioKart": {
+          "title": "Mario Kart",
+          "genre": "레이싱"
+        },
+        "metroidFusion": {
+          "title": "Metroid Fusion",
+          "genre": "액션 어드벤처"
+        }
+      }
+    },
     "metrics": {
       "video": "비디오",
       "audio": "오디오",
@@ -28,6 +58,10 @@
       "romLoaded": "{name}을(를) 로컬 디스크에서 불러왔습니다.",
       "storeFailed": "ROM을 로컬에 저장할 수 없습니다: {message}",
       "storeFailedGeneric": "ROM을 로컬에 저장할 수 없습니다."
+    },
+    "emulatorPage": {
+      "metaTitle": "RetroPixel 에뮬레이터 - 로컬 GBA ROM 플레이",
+      "metaDescription": "RetroPixel 브라우저 에뮬레이터에서 로컬 .gba 파일을 불러오고 키보드 컨트롤, 터치 컨트롤, 로컬 저장을 사용하세요."
     },
     "seo": {
       "eyebrow": "GBA 온라인 플레이",
@@ -229,6 +263,41 @@
     "tooLarge": "ROM은 {size} 이하여야 합니다.",
     "readFailed": "ROM을 읽지 못했습니다.",
     "empty": "아직 ROM이 없습니다. 오른쪽에서 로컬 .gba 파일을 가져오세요."
+  },
+  "Games": {
+    "meta": {
+      "title": "인기 GBA 게임 온라인 플레이",
+      "description": "브라우저 플레이, 로컬 세이브, 컨트롤, FAQ, SEO 친화적인 게임 정보를 담은 RetroPixel의 인기 Game Boy Advance 게임 페이지를 둘러보세요."
+    },
+    "eyebrow": "GBA 라이브러리",
+    "title": "인기 GBA 게임 온라인 플레이",
+    "description": "인기 Game Boy Advance 게임을 둘러보고 플레이 메모, 로컬 세이브 안내, FAQ, 구조화 데이터를 갖춘 상세 페이지를 여세요."
+  },
+  "GameDetail": {
+    "openEmulator": "에뮬레이터 열기",
+    "detailsAria": "{title} 상세 정보",
+    "facts": {
+      "publisher": "퍼블리셔",
+      "developer": "개발사",
+      "players": "플레이어",
+      "difficulty": "난이도"
+    },
+    "highlights": {
+      "eyebrow": "하이라이트",
+      "title": "RetroPixel에서 {title}을(를) 플레이하는 이유"
+    },
+    "howTo": {
+      "eyebrow": "플레이 방법",
+      "title": "{title} 온라인 시작"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "{title} 질문"
+    },
+    "structuredData": {
+      "howToName": "{title} 온라인 플레이 방법",
+      "howToDescription": "로컬 GBA 파일과 브라우저 세이브로 RetroPixel에서 {title}을(를) 불러오세요."
+    }
   },
   "Settings": {
     "eyebrow": "설정",

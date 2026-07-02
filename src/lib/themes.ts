@@ -13,9 +13,9 @@ export const DEFAULT_THEME: ThemeId = "circuit";
 export const themes: ThemeOption[] = [
   {
     id: "circuit",
-    name: "Circuit",
-    description: "Neon arcade cabinet with cyan rails and magenta controls.",
-    swatches: ["#030712", "#0d1b3b", "#1fe7ff", "#d43bff"],
+    name: "RetroPixel",
+    description: "Premium store dark with violet action, cyan detail, and arcade gold.",
+    swatches: ["#0B0B0F", "#14141A", "#7C5CFF", "#00D4FF"],
   },
   {
     id: "sakura",
