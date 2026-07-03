@@ -280,7 +280,9 @@
       "publisher": "发行商",
       "developer": "开发商",
       "players": "玩家人数",
-      "difficulty": "难度"
+      "difficulty": "难度",
+      "rating": "评分",
+      "language": "语言"
     },
     "highlights": {
       "eyebrow": "亮点",
@@ -297,6 +299,26 @@
     "structuredData": {
       "howToName": "如何在线游玩 {title}",
       "howToDescription": "在 RetroPixel 中通过本地 GBA 文件和浏览器存档载入 {title}。"
+    },
+    "storyline": {
+      "eyebrow": "剧情概览",
+      "title": "{title} 剧情"
+    },
+    "gameplay": {
+      "eyebrow": "玩法特色",
+      "title": "{title} 玩法特色"
+    },
+    "tips": {
+      "eyebrow": "技巧",
+      "title": "{title} 技巧与提示"
+    },
+    "screenshots": {
+      "eyebrow": "截图",
+      "title": "{title} 图库"
+    },
+    "related": {
+      "eyebrow": "相关游戏",
+      "title": "更多可探索的 GBA 游戏"
     }
   },
   "Settings": {

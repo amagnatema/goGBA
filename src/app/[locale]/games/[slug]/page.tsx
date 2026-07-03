@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { GameFAQ } from "@/components/GameFAQ/GameFAQ";
+import { GameGallery } from "@/components/GameGallery/GameGallery";
 import { AppShell } from "@/components/Layout/AppShell";
+import { RelatedGames } from "@/components/RelatedGames/RelatedGames";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { games, getGameBySlug, getGamePath } from "@/lib/games";
+import { games, getGamePath } from "@/lib/games";
+import { getGameBySlug, getRelatedGames } from "@/lib/repositories/game.repository";
 import { getLocalizedPath, siteConfig } from "@/lib/seo";
 import { getTranslations } from "next-intl/server";
 
@@ -17,7 +21,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: GamePageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const game = getGameBySlug(slug);
+  const game = await getGameBySlug(slug);
 
   if (!game) {
     return {};
@@ -52,12 +56,13 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
 export default async function GamePage({ params }: GamePageProps) {
   const { locale, slug } = await params;
   const t = await getTranslations({ locale, namespace: "GameDetail" });
-  const game = getGameBySlug(slug);
+  const game = await getGameBySlug(slug);
 
   if (!game) {
     notFound();
   }
 
+  const relatedGames = await getRelatedGames(game);
   const pageUrl = getLocalizedPath(getGamePath(game.slug), locale);
   const jsonLd = [
     {
@@ -76,6 +81,14 @@ export default async function GamePage({ params }: GamePageProps) {
         "@type": "Organization",
         name: game.developer,
       },
+      image: game.cover,
+      aggregateRating: game.rating
+        ? {
+            "@type": "AggregateRating",
+            ratingValue: game.rating,
+            bestRating: 5,
+          }
+        : undefined,
       gamePlatform: game.region,
       numberOfPlayers: game.players,
       inLanguage: locale,
@@ -114,6 +127,10 @@ export default async function GamePage({ params }: GamePageProps) {
     <AppShell>
       <article className="seo-content game-detail" aria-labelledby="game-heading">
         <header className="game-hero">
+          {game.cover ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="game-cover" src={game.cover} alt="" />
+          ) : null}
           <div>
             <p className="eyebrow">{game.genre} / {game.releaseYear}</p>
             <h1 id="game-heading">{game.metaTitle}</h1>
@@ -141,7 +158,31 @@ export default async function GamePage({ params }: GamePageProps) {
             <dt>{t("facts.difficulty")}</dt>
             <dd>{game.difficulty}</dd>
           </div>
+          <div>
+            <dt>{t("facts.rating")}</dt>
+            <dd>{game.rating ? `${game.rating}/5` : "Unrated"}</dd>
+          </div>
+          <div>
+            <dt>{t("facts.language")}</dt>
+            <dd>{game.language}</dd>
+          </div>
         </dl>
+
+        <section className="seo-panel game-section" aria-labelledby="storyline-heading">
+          <div>
+            <p className="eyebrow">{t("storyline.eyebrow")}</p>
+            <h2 id="storyline-heading">{t("storyline.title", { title: game.shortTitle })}</h2>
+          </div>
+          <p className="game-copy">{game.storyline}</p>
+        </section>
+
+        <section className="seo-panel game-section" aria-labelledby="gameplay-heading">
+          <div>
+            <p className="eyebrow">{t("gameplay.eyebrow")}</p>
+            <h2 id="gameplay-heading">{t("gameplay.title", { title: game.shortTitle })}</h2>
+          </div>
+          <p className="game-copy">{game.gameplay}</p>
+        </section>
 
         <section className="seo-panel game-section" aria-labelledby="highlights-heading">
           <div>
@@ -170,20 +211,45 @@ export default async function GamePage({ params }: GamePageProps) {
           </ol>
         </section>
 
+        <section className="seo-panel game-section" aria-labelledby="tips-heading">
+          <div>
+            <p className="eyebrow">{t("tips.eyebrow")}</p>
+            <h2 id="tips-heading">{t("tips.title", { title: game.shortTitle })}</h2>
+          </div>
+          <ul className="game-list">
+            {game.tips.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
+        </section>
+
+        {game.screenshots.length > 0 ? (
+          <section className="seo-panel game-section" aria-labelledby="screenshots-heading">
+            <div>
+              <p className="eyebrow">{t("screenshots.eyebrow")}</p>
+              <h2 id="screenshots-heading">{t("screenshots.title", { title: game.shortTitle })}</h2>
+            </div>
+            <GameGallery screenshots={game.screenshots} />
+          </section>
+        ) : null}
+
         <section className="seo-panel faq-panel" aria-labelledby="game-faq-heading">
           <div>
             <p className="eyebrow">{t("faq.eyebrow")}</p>
             <h2 id="game-faq-heading">{t("faq.title", { title: game.shortTitle })}</h2>
           </div>
-          <div className="faq-list">
-            {game.faqs.map((item) => (
-              <details key={item.question}>
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
+          <GameFAQ faqs={game.faqs} />
         </section>
+
+        {relatedGames.length > 0 ? (
+          <section className="seo-panel game-section" aria-labelledby="related-heading">
+            <div>
+              <p className="eyebrow">{t("related.eyebrow")}</p>
+              <h2 id="related-heading">{t("related.title")}</h2>
+            </div>
+            <RelatedGames games={relatedGames} />
+          </section>
+        ) : null}
       </article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </AppShell>

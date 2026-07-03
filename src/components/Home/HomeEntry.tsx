@@ -2,6 +2,7 @@
 
 import { Cpu, Database, Gauge, Sparkles, Volume2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 
 const metrics = [
@@ -11,10 +12,40 @@ const metrics = [
   { labelKey: "saves", value: "IndexedDB", icon: Database },
 ] as const;
 
-const featuredGames = ["pokemonFireRed", "marioKart", "metroidFusion"] as const;
+export type HomeFeaturedGame = {
+  slug: string;
+  title: string;
+  description: string;
+  genre: string;
+  cover?: string;
+  href: string;
+};
 
-export function HomeEntry() {
+type HomeEntryProps = {
+  featuredGames: HomeFeaturedGame[];
+};
+
+export function HomeEntry({ featuredGames }: HomeEntryProps) {
   const t = useTranslations("Home");
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+  const featuredGame = featuredGames[featuredIndex] ?? featuredGames[0];
+  const visibleRailGames = featuredGames.filter((_, index) => index !== featuredIndex);
+
+  useEffect(() => {
+    if (featuredGames.length < 2) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      setFeaturedIndex((currentIndex) => {
+        const nextIndex = Math.floor(Math.random() * (featuredGames.length - 1));
+
+        return nextIndex >= currentIndex ? nextIndex + 1 : nextIndex;
+      });
+    }, 10_000);
+
+    return () => window.clearInterval(interval);
+  }, [featuredGames.length]);
 
   return (
     <div className="workspace home-entry">
@@ -34,19 +65,23 @@ export function HomeEntry() {
         </div>
         <div className="hero-feature">
           <div className="featured-cover" aria-hidden="true">
-            <span>GBA</span>
+            {featuredGame.cover ? (
+              <span className="cover-image" style={{ backgroundImage: `url(${featuredGame.cover})` }} />
+            ) : (
+              <span>GBA</span>
+            )}
           </div>
           <div className="featured-copy">
             <span>
               <Sparkles size={15} aria-hidden="true" />
               {t("hero.featuredGame")}
             </span>
-            <strong>{t("hero.featuredTitle")}</strong>
-            <p>{t("hero.featuredDescription")}</p>
+            <strong>{featuredGame.title}</strong>
+            <p>{featuredGame.description}</p>
           </div>
           <div className="featured-row" aria-label={t("hero.featuredGamesAria")}>
-            {featuredGames.map((game) => (
-              <span key={game}>{t(`hero.featuredGames.${game}.title`)}</span>
+            {featuredGames.slice(0, 3).map((game) => (
+              <span key={game.slug}>{game.title}</span>
             ))}
           </div>
           <div className="metric-strip" aria-label={t("runtimeCapabilities")}>
@@ -62,14 +97,14 @@ export function HomeEntry() {
       </section>
 
       <section className="discovery-rail" aria-label={t("hero.popularGamesAria")}>
-        {featuredGames.map((game, index) => (
-          <Link className="discovery-tile" href="/emulator" key={game}>
+        {visibleRailGames.slice(0, 3).map((game, index) => (
+          <Link className="discovery-tile" href={game.href} key={game.slug}>
             <span className="tile-cover" aria-hidden="true">
-              {index + 1}
+              {game.cover ? <span className="cover-image" style={{ backgroundImage: `url(${game.cover})` }} /> : index + 1}
             </span>
             <span>
-              <strong>{t(`hero.featuredGames.${game}.title`)}</strong>
-              <small>{t("hero.collection", { genre: t(`hero.featuredGames.${game}.genre`) })}</small>
+              <strong>{game.title}</strong>
+              <small>{t("hero.collection", { genre: game.genre })}</small>
             </span>
           </Link>
         ))}

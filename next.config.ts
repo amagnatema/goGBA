@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import createNextIntlPlugin from "next-intl/plugin";
+
+initOpenNextCloudflareForDev();
 
 const ONE_YEAR_CACHE = "public, max-age=31536000, immutable";
 const ONE_DAY_CACHE = "public, max-age=86400, stale-while-revalidate=604800";

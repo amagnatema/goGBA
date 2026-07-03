@@ -1,29 +1,6 @@
-export type GameFaq = {
-  question: string;
-  answer: string;
-};
+import type { GameEntry } from "@/types/game";
 
-export type GameEntry = {
-  slug: string;
-  title: string;
-  shortTitle: string;
-  metaTitle: string;
-  metaDescription: string;
-  description: string;
-  genre: string;
-  releaseYear: number;
-  publisher: string;
-  developer: string;
-  players: string;
-  region: string;
-  difficulty: "Relaxed" | "Moderate" | "Challenging";
-  keywords: string[];
-  highlights: string[];
-  howToPlay: string[];
-  faqs: GameFaq[];
-};
-
-export const games = [
+const seedGames = [
   {
     slug: "pokemon-fire-red",
     title: "Pokemon Fire Red",
@@ -444,7 +421,21 @@ export const games = [
       },
     ],
   },
-] as const satisfies readonly GameEntry[];
+] as const satisfies readonly Omit<
+  GameEntry,
+  "platform" | "screenshots" | "language" | "storyline" | "gameplay" | "tips"
+>[];
+
+export const games = seedGames.map((game, index) => ({
+  ...game,
+  platform: "gba",
+  screenshots: [],
+  language: "English",
+  storyline: game.description,
+  gameplay: game.highlights.join(" "),
+  tips: game.highlights,
+  rank: index + 1,
+})) satisfies GameEntry[];
 
 export type GameSlug = (typeof games)[number]["slug"];
 

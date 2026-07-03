@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/Layout/AppShell";
-import { HomeEntry } from "@/components/Home/HomeEntry";
+import { HomeEntry, type HomeFeaturedGame } from "@/components/Home/HomeEntry";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { getGamePath } from "@/lib/games";
+import { getTopGames } from "@/lib/repositories/game.repository";
 import { getLocalizedPath, siteConfig } from "@/lib/seo";
+import type { GameListItem } from "@/types/game";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -51,6 +53,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Home" });
+  const featuredGames = await getRandomFeaturedGames();
   const pageUrl = getLocalizedPath("/", locale);
   const alternateUrls = Object.fromEntries(routing.locales.map((appLocale) => [appLocale, getLocalizedPath("/", appLocale)]));
   const faqItems = faqKeys.map((key) => ({
@@ -108,7 +111,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <AppShell>
-      <HomeEntry />
+      <HomeEntry featuredGames={featuredGames} />
       <section className="seo-content" aria-labelledby="seo-heading">
         <div className="seo-intro">
           <h2 id="seo-heading">{t("seo.heading")}</h2>
@@ -198,4 +201,35 @@ export default async function HomePage({ params }: HomePageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </AppShell>
   );
+}
+
+async function getRandomFeaturedGames(): Promise<HomeFeaturedGame[]> {
+  const games = await getTopGames(24);
+  const shuffled = seededShuffle(games, getDailySeed()).slice(0, 4);
+
+  return shuffled.map((game) => ({
+    slug: game.slug,
+    title: game.title,
+    description: game.description,
+    genre: game.genre,
+    cover: game.cover,
+    href: getGamePath(game.slug),
+  }));
+}
+
+function seededShuffle(games: GameListItem[], seed: number) {
+  const shuffled = [...games];
+  let state = seed || 1;
+
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    const swapIndex = state % (index + 1);
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+
+  return shuffled;
+}
+
+function getDailySeed() {
+  return Math.floor(Date.now() / 86_400_000);
 }

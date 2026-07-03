@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/Layout/AppShell";
-import { Link } from "@/i18n/navigation";
+import { PopularGames } from "@/components/PopularGames/PopularGames";
 import { routing } from "@/i18n/routing";
-import { games, getGamePath } from "@/lib/games";
+import { getGamePath } from "@/lib/games";
+import { getTopGames } from "@/lib/repositories/game.repository";
 import { getLocalizedPath, siteConfig } from "@/lib/seo";
 import { getTranslations } from "next-intl/server";
 
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: GamesPageProps): Promise<Meta
 export default async function GamesPage({ params }: GamesPageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Games" });
+  const topGames = await getTopGames(100);
   const pageUrl = getLocalizedPath("/games", locale);
   const description = t("description");
   const jsonLd = {
@@ -59,7 +61,7 @@ export default async function GamesPage({ params }: GamesPageProps) {
     },
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: games.map((game, index) => ({
+      itemListElement: topGames.map((game, index) => ({
         "@type": "ListItem",
         position: index + 1,
         url: getLocalizedPath(getGamePath(game.slug), locale),
@@ -77,17 +79,7 @@ export default async function GamesPage({ params }: GamesPageProps) {
           <p>{description}</p>
         </div>
 
-        <div className="game-card-grid">
-          {games.map((game) => (
-            <Link className="game-card" href={getGamePath(game.slug)} key={game.slug}>
-              <span className="game-card-kicker">
-                {game.genre} / {game.releaseYear}
-              </span>
-              <strong>{game.title}</strong>
-              <span>{game.metaDescription}</span>
-            </Link>
-          ))}
-        </div>
+        <PopularGames games={topGames} />
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </AppShell>

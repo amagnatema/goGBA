@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "retropixel",
-  "main": ".open-next/worker.js",
+  "main": "src/worker.ts",
   "workers_dev": true,
   "preview_urls": true,
   "routes": [
@@ -11,8 +11,16 @@
   "compatibility_date": "2026-06-25",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
+    "ASSET_PUBLIC_BASE_URL": "https://assets.retropixel.cc",
     "NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-38WS44G1JK"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "retropixel-games",
+      "database_id": "6c34cbce-2d54-4152-97d0-292184d8d786"
+    }
+  ],
   "assets": {
     "binding": "ASSETS",
     "directory": ".open-next/assets"

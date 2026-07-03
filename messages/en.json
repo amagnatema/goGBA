@@ -280,7 +280,9 @@
       "publisher": "Publisher",
       "developer": "Developer",
       "players": "Players",
-      "difficulty": "Difficulty"
+      "difficulty": "Difficulty",
+      "rating": "Rating",
+      "language": "Language"
     },
     "highlights": {
       "eyebrow": "Highlights",
@@ -297,6 +299,26 @@
     "structuredData": {
       "howToName": "How to play {title} online",
       "howToDescription": "Load {title} in RetroPixel with a local GBA file and browser saves."
+    },
+    "storyline": {
+      "eyebrow": "Story overview",
+      "title": "{title} story"
+    },
+    "gameplay": {
+      "eyebrow": "Gameplay",
+      "title": "{title} gameplay features"
+    },
+    "tips": {
+      "eyebrow": "Tips",
+      "title": "{title} tips and tricks"
+    },
+    "screenshots": {
+      "eyebrow": "Screenshots",
+      "title": "{title} gallery"
+    },
+    "related": {
+      "eyebrow": "Related games",
+      "title": "More GBA games to explore"
     }
   },
   "Settings": {

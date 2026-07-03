@@ -280,7 +280,9 @@
       "publisher": "퍼블리셔",
       "developer": "개발사",
       "players": "플레이어",
-      "difficulty": "난이도"
+      "difficulty": "난이도",
+      "rating": "평점",
+      "language": "언어"
     },
     "highlights": {
       "eyebrow": "하이라이트",
@@ -297,6 +299,26 @@
     "structuredData": {
       "howToName": "{title} 온라인 플레이 방법",
       "howToDescription": "로컬 GBA 파일과 브라우저 세이브로 RetroPixel에서 {title}을(를) 불러오세요."
+    },
+    "storyline": {
+      "eyebrow": "스토리 개요",
+      "title": "{title} 스토리"
+    },
+    "gameplay": {
+      "eyebrow": "게임플레이",
+      "title": "{title} 플레이 특징"
+    },
+    "tips": {
+      "eyebrow": "팁",
+      "title": "{title} 팁과 요령"
+    },
+    "screenshots": {
+      "eyebrow": "스크린샷",
+      "title": "{title} 갤러리"
+    },
+    "related": {
+      "eyebrow": "관련 게임",
+      "title": "더 둘러볼 GBA 게임"
     }
   },
   "Settings": {
