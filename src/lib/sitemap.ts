@@ -1,4 +1,5 @@
 import { routing } from "@/i18n/routing";
+import { gameCategories, getCategoryPath } from "@/lib/categories";
 import { getGamePath } from "@/lib/games";
 import { getTopGames } from "@/lib/repositories/game.repository";
 import { getLocalizedPath, siteConfig, staticSeoPaths } from "@/lib/seo";
@@ -21,7 +22,7 @@ export const sitemapHeaders = {
 
 export function buildSitemapIndexXml() {
   const lastModified = getLastModified();
-  const sitemapPaths = ["/sitemaps/pages.xml", "/sitemaps/games.xml"];
+  const sitemapPaths = ["/sitemaps/pages.xml", "/sitemaps/games.xml", "/sitemaps/categories.xml"];
   const sitemaps = sitemapPaths
     .map(
       (path) => `<sitemap>
@@ -38,7 +39,7 @@ ${sitemaps}
 }
 
 export function buildPagesSitemapXml() {
-  return buildUrlSetXml(getStaticPageEntries());
+  return buildUrlSetXml(getStaticPageEntries(), { includeRootDomain: true });
 }
 
 export async function buildRootSitemapXml() {
@@ -49,7 +50,7 @@ export async function buildRootSitemapXml() {
     priority: 0.8,
   }));
 
-  return buildUrlSetXml([...getStaticPageEntries(), ...gameEntries]);
+  return buildUrlSetXml([...getStaticPageEntries(), ...gameEntries], { includeRootDomain: true });
 }
 
 export async function buildGamesSitemapXml() {
@@ -68,6 +69,16 @@ export function buildBlogSitemapXml() {
   return buildUrlSetXml([]);
 }
 
+export function buildCategoriesSitemapXml() {
+  return buildUrlSetXml(
+    gameCategories.map((category) => ({
+      path: getCategoryPath(category.slug),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    })),
+  );
+}
+
 function getStaticPageEntries(): SitemapEntry[] {
   return staticSeoPaths.map((path) => ({
     path,
@@ -76,9 +87,17 @@ function getStaticPageEntries(): SitemapEntry[] {
   }));
 }
 
-function buildUrlSetXml(entries: SitemapEntry[]) {
+function buildUrlSetXml(entries: SitemapEntry[], options: { includeRootDomain?: boolean } = {}) {
   const lastModified = getLastModified();
-  const urls = routing.locales
+  const rootDomainUrl = options.includeRootDomain
+    ? `<url>
+<loc>${escapeXml(`${siteConfig.url}/`)}</loc>
+<lastmod>${lastModified}</lastmod>
+<changefreq>daily</changefreq>
+<priority>1</priority>
+</url>`
+    : "";
+  const localizedUrls = routing.locales
     .flatMap((locale) =>
       entries.map((entry) => {
         const loc = getLocalizedPath(entry.path, locale);
@@ -92,6 +111,7 @@ function buildUrlSetXml(entries: SitemapEntry[]) {
       }),
     )
     .join("\n");
+  const urls = [rootDomainUrl, localizedUrls].filter(Boolean).join("\n");
 
   return `${XML_DECLARATION}
 <urlset ${SITEMAP_NAMESPACE}>

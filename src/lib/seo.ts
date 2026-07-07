@@ -23,6 +23,7 @@ export const staticSeoPaths = [
   "/games",
   "/library",
   "/settings",
+  "/faq",
   "/about",
   "/privacy-policy",
   "/terms",

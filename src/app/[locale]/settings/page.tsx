@@ -1,10 +1,48 @@
+import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { CONTROL_HELP } from "@/components/Controls/KeyboardMapper";
 import { AppShell } from "@/components/Layout/AppShell";
 import { LanguageSwitcher } from "@/components/Settings/LanguageSwitcher";
 import { SettingsSection } from "@/components/Settings/SettingsSection";
 import { StorageSettings } from "@/components/Settings/StorageSettings";
 import { ThemeSwitcher } from "@/components/Settings/ThemeSwitcher";
+import { routing } from "@/i18n/routing";
+import { getLocalizedPath, siteConfig } from "@/lib/seo";
+
+type SettingsPageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({ params }: SettingsPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Settings" });
+  const path = "/settings";
+  const url = getLocalizedPath(path, locale);
+  const title = `${t("title")} - ${siteConfig.name}`;
+  const description = t("storage.description");
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: Object.fromEntries(routing.locales.map((appLocale) => [appLocale, getLocalizedPath(path, appLocale)])),
+    },
+    openGraph: {
+      type: "website",
+      url,
+      siteName: siteConfig.name,
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
 
 export default function SettingsPage() {
   const t = useTranslations("Settings");

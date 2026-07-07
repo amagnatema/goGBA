@@ -16,6 +16,7 @@ const navItems = [
 ] as const;
 
 const footerLinks = [
+  { href: "/faq", labelKey: "faq" },
   { href: "/about", labelKey: "about" },
   { href: "/privacy-policy", labelKey: "privacy" },
   { href: "/terms", labelKey: "terms" },

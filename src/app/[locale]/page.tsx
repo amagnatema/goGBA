@@ -4,6 +4,7 @@ import { HomeEntry, type HomeFeaturedGame } from "@/components/Home/HomeEntry";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import { getCategoryPath } from "@/lib/categories";
 import { getGamePath } from "@/lib/games";
 import { getTopGames } from "@/lib/repositories/game.repository";
 import { getLocalizedPath, siteConfig } from "@/lib/seo";
@@ -20,7 +21,12 @@ const popularGameLinks = [
   { key: "mother3", slug: "mother-3" },
 ] as const;
 const guideKeys = ["saveStates", "mobile", "importSaves"] as const;
-const categoryKeys = ["rpg", "action", "platformer", "adventure"] as const;
+const categoryLinks = [
+  { key: "rpg", slug: "rpg" },
+  { key: "action", slug: "action" },
+  { key: "platformer", slug: "platform" },
+  { key: "adventure", slug: "adventure" },
+] as const;
 const faqKeys = ["roms", "mobile", "saves", "install"] as const;
 
 export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
@@ -144,9 +150,9 @@ export default async function HomePage({ params }: HomePageProps) {
               </div>
             </div>
             <div className="seo-chip-list">
-              {categoryKeys.map((key) => (
-                <Link href="/library" key={key}>
-                  {t(`seo.categories.items.${key}`)}
+              {categoryLinks.map((category) => (
+                <Link href={getCategoryPath(category.slug)} key={category.key}>
+                  {t(`seo.categories.items.${category.key}`)}
                 </Link>
               ))}
             </div>

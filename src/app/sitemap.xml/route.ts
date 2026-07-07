@@ -1,9 +1,9 @@
-import { buildRootSitemapXml, sitemapHeaders } from "@/lib/sitemap";
+import { buildSitemapIndexXml, sitemapHeaders } from "@/lib/sitemap";
 
 export const revalidate = 86400;
 
-export async function GET() {
-  return new Response(await buildRootSitemapXml(), {
+export function GET() {
+  return new Response(buildSitemapIndexXml(), {
     headers: sitemapHeaders,
   });
 }

@@ -688,7 +688,7 @@
     font-size: var(--text-sm);
   }
 
-  .game-card span:last-child {
+  .game-card-description {
     display: none;
   }
 

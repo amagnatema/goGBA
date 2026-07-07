@@ -19,7 +19,7 @@ export function GameCard({ game }: GameCardProps) {
         {game.genre} / {game.releaseYear}
       </span>
       <strong>{game.title}</strong>
-      <span>{game.metaDescription}</span>
+      <span className="game-card-description">{game.metaDescription}</span>
     </Link>
   );
 }

@@ -348,12 +348,13 @@
   line-height: var(--lh-tight);
 }
 
-.game-card span:last-child {
+.game-card-description {
   display: -webkit-box;
   overflow: hidden;
   color: var(--muted);
   font-size: var(--text-sm);
-  line-height: var(--lh-body);
+  line-height: 1.35625rem;
+  max-height: 4.06875rem;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
