@@ -5,8 +5,19 @@
     "navigation": {
       "ariaLabel": "主导航",
       "emulator": "模拟器",
+      "games": "游戏",
       "library": "游戏库",
       "settings": "设置"
+    },
+    "footer": {
+      "ariaLabel": "法律与公司链接",
+      "tagline": "RetroPixel 让经典浏览器游玩保持透明、本地化，并由用户掌控。",
+      "links": {
+        "about": "关于",
+        "privacy": "隐私政策",
+        "terms": "服务条款",
+        "contact": "联系"
+      }
     }
   },
   "OpenGraph": {
@@ -319,6 +330,181 @@
     "related": {
       "eyebrow": "相关游戏",
       "title": "更多可探索的 GBA 游戏"
+    }
+  },
+  "Legal": {
+    "shared": {
+      "contactCardAria": "RetroPixel 联系信息",
+      "contactLabel": "联系",
+      "nextStep": "下一步"
+    },
+    "pages": {
+      "about": {
+        "meta": {
+          "title": "关于 RetroPixel",
+          "description": "了解 RetroPixel 是什么、如何保存经典浏览器游戏体验，以及如何联系团队。"
+        },
+        "eyebrow": "关于 RetroPixel",
+        "title": "为浏览器重建经典掌机体验",
+        "intro": "RetroPixel 是一个基于浏览器的复古游戏平台，专注于通过本地文件、灵敏控制和浏览器本地存档，让经典掌机体验更容易被重新游玩。",
+        "sections": [
+          {
+            "title": "RetroPixel 是什么？",
+            "body": [
+              "RetroPixel 为希望在现代浏览器中载入自己合法拥有游戏文件的玩家提供在线模拟器体验。当前产品重点支持 Game Boy Advance，并通过游戏库为经典游戏补充背景、指南和发现入口。",
+              "本站是内容导向的平台，不是 ROM 下载站。游戏页面、FAQ 和设置说明会帮助玩家在从自己设备载入本地文件前，理解浏览器游玩的工作方式。"
+            ]
+          },
+          {
+            "title": "我们的使命",
+            "body": [
+              "我们的使命是保存经典游戏体验，让它们在现代设备上更易理解、更易访问、更易运行。RetroPixel 将控制权交给用户：文件保留在本地，存档保存在浏览器中，用户自行决定载入什么内容。"
+            ]
+          },
+          {
+            "title": "支持平台",
+            "body": [
+              "RetroPixel 目前以 GBA 模拟和相关内容为核心。更长期的路线可能会加入面向 GB、GBC、NES、SNES 和 NDS 体验的说明页面与模拟器支持。"
+            ],
+            "items": ["GBA", "GB", "GBC", "NES", "SNES", "NDS"]
+          },
+          {
+            "title": "联系方式",
+            "body": [
+              "如有网站问题、反馈、政策请求或内容疑虑，请发送邮件至 amagnatema@gmail.com。"
+            ]
+          }
+        ],
+        "actionTitle": "需要联系我们？",
+        "actionDescription": "你可以通过联系页面发送反馈、政策问题或内容疑虑。",
+        "action": {
+          "label": "联系 RetroPixel",
+          "href": "/contact"
+        }
+      },
+      "privacy": {
+        "meta": {
+          "title": "隐私政策 | RetroPixel",
+          "description": "了解 RetroPixel 如何处理本地游戏文件、浏览器存储、Cookie、统计分析和隐私请求。"
+        },
+        "eyebrow": "隐私政策",
+        "title": "隐私政策",
+        "intro": "本政策说明你使用 RetroPixel、载入本地游戏文件、管理存档或联系我们时，RetroPixel 如何处理相关信息。",
+        "sections": [
+          {
+            "title": "本地文件与存档",
+            "body": [
+              "RetroPixel 围绕本地浏览器游玩而设计。你选择的 ROM 文件会从你的设备载入到浏览器会话中。RetroPixel 不要求你将 ROM 文件上传到我们的服务器。",
+              "存档数据、SRAM、最近文件引用和即时存档可能会保存在你当前设备和浏览器的 IndexedDB 等浏览器存储中。清除浏览器数据可能会移除这些本地存档。"
+            ]
+          },
+          {
+            "title": "Cookie 与浏览器存储",
+            "body": [
+              "RetroPixel 可能使用 Cookie 或类似浏览器存储来记住语言、主题、模拟器设置和本地游戏库状态等偏好。",
+              "你可以通过浏览器设置控制 Cookie 和本地存储。如果存储被阻止或清除，部分模拟器和存档功能可能无法正常工作。"
+            ]
+          },
+          {
+            "title": "统计分析",
+            "body": [
+              "RetroPixel 可能使用注重隐私的统计工具，包括 Google Analytics，用于了解网站性能、热门页面和总体使用模式。只有当站点配置了相关 measurement ID 时，统计脚本才会加载。",
+              "统计数据用于提升可靠性、内容质量和用户体验。我们不会使用统计工具收集 ROM 文件，也不会读取你的本地存档数据。"
+            ]
+          },
+          {
+            "title": "数据请求",
+            "body": [
+              "如有隐私问题、访问请求、删除请求或其他数据相关疑虑，请联系 amagnatema@gmail.com。我们会根据适用法律和可获得的信息审查合理请求并作出回复。"
+            ]
+          }
+        ],
+        "actionTitle": "有隐私问题？",
+        "actionDescription": "请通过联系页面发送数据请求或隐私疑虑。",
+        "action": {
+          "label": "联系支持",
+          "href": "/contact"
+        }
+      },
+      "terms": {
+        "meta": {
+          "title": "服务条款 | RetroPixel",
+          "description": "查看 RetroPixel 关于浏览器模拟器使用、ROM 责任、可接受使用和内容限制的条款。"
+        },
+        "eyebrow": "服务条款",
+        "title": "服务条款",
+        "intro": "这些条款说明使用 RetroPixel 的规则，包括模拟器访问、本地文件、可接受使用和用户责任。",
+        "sections": [
+          {
+            "title": "模拟器免责声明",
+            "body": [
+              "RetroPixel 提供基于浏览器的模拟器工具和信息型游戏页面。RetroPixel 不托管受版权保护的 ROM 文件，不分发 ROM 下载，也不提供意在非法获取受版权保护游戏文件的链接。"
+            ]
+          },
+          {
+            "title": "用户责任",
+            "body": [
+              "用户在 RetroPixel 中载入任何文件前，有责任确认自己对游戏内容拥有合法权利。请只使用你拥有或在所在司法辖区内被合法允许使用的游戏文件。"
+            ]
+          },
+          {
+            "title": "可接受使用",
+            "body": [
+              "你不得使用 RetroPixel 上传、请求、分享、推广或分发侵权内容。你不得干扰网站安全、滥用自动化请求，或试图破坏其他用户使用服务。"
+            ]
+          },
+          {
+            "title": "内容与可用性",
+            "body": [
+              "游戏介绍、FAQ、截图和相关页面仅用于信息说明和发现用途。随着平台发展，RetroPixel 可能更新、移除或调整网站内容和功能。"
+            ]
+          }
+        ],
+        "actionTitle": "报告疑虑",
+        "actionDescription": "如果你认为 RetroPixel 上的内容需要审查，请联系我们。",
+        "action": {
+          "label": "联系 RetroPixel",
+          "href": "/contact"
+        }
+      },
+      "contact": {
+        "meta": {
+          "title": "联系 RetroPixel",
+          "description": "联系 RetroPixel 获取支持、提交反馈、发送隐私请求、政策问题或内容疑虑。"
+        },
+        "eyebrow": "联系",
+        "title": "联系 RetroPixel",
+        "intro": "我们欢迎实用反馈、政策问题、隐私请求和内容疑虑。RetroPixel 不提供 ROM 下载，也不会帮助用户寻找受版权保护的 ROM 文件。",
+        "sections": [
+          {
+            "title": "邮箱",
+            "body": [
+              "联系 RetroPixel 的最佳方式是发送邮件至 amagnatema@gmail.com。请写清楚主题，方便我们快速处理。"
+            ]
+          },
+          {
+            "title": "建议包含的信息",
+            "items": [
+              "关于浏览器游玩、存档、控制或免账号使用的支持问题。",
+              "关于页面准确性、无障碍体验、移动端布局或失效链接的反馈。",
+              "关于 Cookie、统计分析和浏览器存储的隐私请求或问题。",
+              "政策或内容疑虑，包括请求审查游戏页面信息。"
+            ]
+          },
+          {
+            "title": "ROM 请求",
+            "body": [
+              "RetroPixel 不托管、销售、分享或定位 ROM 文件。请不要发送受版权保护下载内容的请求。"
+            ]
+          },
+          {
+            "title": "回复时间",
+            "body": [
+              "我们会尽快审查合理消息。部分请求可能需要额外验证或背景信息。"
+            ]
+          }
+        ]
+      }
     }
   },
   "Settings": {

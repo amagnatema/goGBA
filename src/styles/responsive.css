@@ -29,7 +29,9 @@
 
   .seo-grid-three,
   .how-panel,
-  .game-hero {
+  .game-hero,
+  .legal-hero,
+  .legal-section-list {
     grid-template-columns: 1fr;
   }
 
@@ -66,7 +68,7 @@
   }
 
   .app-shell {
-    display: block;
+    display: grid;
     min-height: 100vh;
   }
 
@@ -106,10 +108,6 @@
   .brand-mark {
     width: 46px;
     height: 46px;
-    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
-    background:
-      linear-gradient(145deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--accent-2) 14%, transparent)),
-      var(--screen-frame);
   }
 
   .brand span:last-child {
@@ -147,6 +145,16 @@
     transform: translate(-50%, -50%);
   }
 
+  .site-footer-inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-nav {
+    justify-content: center;
+  }
+
   .app-main {
     width: var(--content-track);
     min-width: 0;
@@ -179,6 +187,18 @@
 
   .game-hero {
     padding: 18px;
+  }
+
+  .legal-hero {
+    padding: 22px;
+  }
+
+  .legal-action {
+    display: grid;
+  }
+
+  .legal-action .primary-button {
+    width: 100%;
   }
 
   .page-heading {

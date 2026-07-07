@@ -5,8 +5,19 @@
     "navigation": {
       "ariaLabel": "Primary navigation",
       "emulator": "Emulator",
+      "games": "Games",
       "library": "Library",
       "settings": "Settings"
+    },
+    "footer": {
+      "ariaLabel": "Legal and company links",
+      "tagline": "RetroPixel keeps classic browser play transparent, local, and user-controlled.",
+      "links": {
+        "about": "About",
+        "privacy": "Privacy Policy",
+        "terms": "Terms",
+        "contact": "Contact"
+      }
     }
   },
   "OpenGraph": {
@@ -319,6 +330,181 @@
     "related": {
       "eyebrow": "Related games",
       "title": "More GBA games to explore"
+    }
+  },
+  "Legal": {
+    "shared": {
+      "contactCardAria": "RetroPixel contact information",
+      "contactLabel": "Contact",
+      "nextStep": "Next step"
+    },
+    "pages": {
+      "about": {
+        "meta": {
+          "title": "About RetroPixel",
+          "description": "Learn what RetroPixel is, how it preserves classic browser gaming experiences, and how to contact the team."
+        },
+        "eyebrow": "About RetroPixel",
+        "title": "Classic handheld play, rebuilt for the browser",
+        "intro": "RetroPixel is a browser-based retro gaming platform focused on making classic handheld experiences easier to revisit with local files, responsive controls, and browser-local saves.",
+        "sections": [
+          {
+            "title": "What is RetroPixel?",
+            "body": [
+              "RetroPixel provides an online emulator experience for players who want to load their own legally owned game files in a modern browser. The current product focuses on Game Boy Advance play, with a library designed to add context, guides, and discovery around classic games.",
+              "The site is built as a content-forward platform, not a ROM download site. Game pages, FAQs, and setup notes help players understand how browser play works before they load a local file from their own device."
+            ]
+          },
+          {
+            "title": "Our mission",
+            "body": [
+              "Our mission is to preserve classic gaming experiences by making them understandable, accessible, and easy to run on modern devices. RetroPixel keeps control in the user's hands: files stay local, saves are stored in the browser, and players decide what they load."
+            ]
+          },
+          {
+            "title": "Supported platforms",
+            "body": [
+              "RetroPixel currently centers on GBA emulation and related content. The broader roadmap may include educational pages and emulator support for GB, GBC, NES, SNES, and NDS experiences."
+            ],
+            "items": ["GBA", "GB", "GBC", "NES", "SNES", "NDS"]
+          },
+          {
+            "title": "Contact",
+            "body": [
+              "For site questions, feedback, policy requests, or content concerns, email amagnatema@gmail.com."
+            ]
+          }
+        ],
+        "actionTitle": "Need to reach us?",
+        "actionDescription": "Use the contact page for feedback, policy questions, or content concerns.",
+        "action": {
+          "label": "Contact RetroPixel",
+          "href": "/contact"
+        }
+      },
+      "privacy": {
+        "meta": {
+          "title": "Privacy Policy | RetroPixel",
+          "description": "Read how RetroPixel handles local game files, browser storage, cookies, analytics, and privacy requests."
+        },
+        "eyebrow": "Privacy Policy",
+        "title": "Privacy Policy",
+        "intro": "This policy explains how RetroPixel handles information when you use the site, load local game files, manage saves, or contact us.",
+        "sections": [
+          {
+            "title": "Local files and saves",
+            "body": [
+              "RetroPixel is designed around local browser play. ROM files you choose are loaded from your device into your browser session. RetroPixel does not require you to upload ROM files to our servers.",
+              "Save data, SRAM, recent file references, and save states may be stored in browser storage such as IndexedDB on the device and browser you are using. Clearing browser data may remove these local saves."
+            ]
+          },
+          {
+            "title": "Cookies and browser storage",
+            "body": [
+              "RetroPixel may use cookies or similar browser storage to remember preferences such as language, theme, emulator settings, and local library state.",
+              "You can control cookies and local storage through your browser settings. Some emulator and save features may not work correctly if storage is blocked or cleared."
+            ]
+          },
+          {
+            "title": "Analytics",
+            "body": [
+              "RetroPixel may use privacy-conscious analytics tools, including Google Analytics, to understand site performance, popular pages, and general usage patterns. Analytics scripts are only loaded when the site is configured with the relevant measurement IDs.",
+              "Analytics data is used to improve reliability, content quality, and user experience. We do not use analytics to collect ROM files or read your local save data."
+            ]
+          },
+          {
+            "title": "Data requests",
+            "body": [
+              "For privacy questions, access requests, deletion requests, or other data concerns, contact amagnatema@gmail.com. We will review reasonable requests and respond based on applicable law and the information available to us."
+            ]
+          }
+        ],
+        "actionTitle": "Have a privacy question?",
+        "actionDescription": "Send data requests or privacy concerns through the contact page.",
+        "action": {
+          "label": "Contact support",
+          "href": "/contact"
+        }
+      },
+      "terms": {
+        "meta": {
+          "title": "Terms of Service | RetroPixel",
+          "description": "Review RetroPixel terms for browser emulator use, ROM responsibility, acceptable use, and content limitations."
+        },
+        "eyebrow": "Terms of Service",
+        "title": "Terms of Service",
+        "intro": "These terms describe the rules for using RetroPixel, including emulator access, local files, acceptable use, and user responsibility.",
+        "sections": [
+          {
+            "title": "Emulator disclaimer",
+            "body": [
+              "RetroPixel provides browser-based emulator tools and informational game pages. RetroPixel does not host copyrighted ROM files, does not distribute ROM downloads, and does not provide links intended to obtain copyrighted game files unlawfully."
+            ]
+          },
+          {
+            "title": "User responsibility",
+            "body": [
+              "Users are responsible for ensuring legal rights to game content before loading any file in RetroPixel. Only use game files that you own or are otherwise legally allowed to use in your jurisdiction."
+            ]
+          },
+          {
+            "title": "Acceptable use",
+            "body": [
+              "You may not use RetroPixel to upload, request, share, promote, or distribute infringing content. You may not interfere with site security, abuse automated requests, or attempt to disrupt the service for other users."
+            ]
+          },
+          {
+            "title": "Content and availability",
+            "body": [
+              "Game descriptions, FAQs, screenshots, and related pages are provided for informational and discovery purposes. RetroPixel may update, remove, or change site content and features as the platform evolves."
+            ]
+          }
+        ],
+        "actionTitle": "Report a concern",
+        "actionDescription": "Contact us if you believe content on RetroPixel needs review.",
+        "action": {
+          "label": "Contact RetroPixel",
+          "href": "/contact"
+        }
+      },
+      "contact": {
+        "meta": {
+          "title": "Contact RetroPixel",
+          "description": "Contact RetroPixel for support, feedback, privacy requests, policy questions, or content concerns."
+        },
+        "eyebrow": "Contact",
+        "title": "Contact RetroPixel",
+        "intro": "We welcome practical feedback, policy questions, privacy requests, and content concerns. RetroPixel does not provide ROM downloads or help users find copyrighted ROM files.",
+        "sections": [
+          {
+            "title": "Email",
+            "body": [
+              "The best way to reach RetroPixel is by email: amagnatema@gmail.com. Include a clear subject so we can route your message quickly."
+            ]
+          },
+          {
+            "title": "What to include",
+            "items": [
+              "Support questions about browser play, saves, controls, or account-free usage.",
+              "Feedback about page accuracy, accessibility, mobile layout, or broken links.",
+              "Privacy requests or questions about cookies, analytics, and browser storage.",
+              "Policy or content concerns, including requests to review game page information."
+            ]
+          },
+          {
+            "title": "ROM requests",
+            "body": [
+              "RetroPixel does not host, sell, share, or locate ROM files. Please do not send requests for copyrighted downloads."
+            ]
+          },
+          {
+            "title": "Response time",
+            "body": [
+              "We aim to review reasonable messages as soon as practical. Some requests may require additional verification or context."
+            ]
+          }
+        ]
+      }
     }
   },
   "Settings": {

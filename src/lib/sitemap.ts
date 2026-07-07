@@ -38,13 +38,18 @@ ${sitemaps}
 }
 
 export function buildPagesSitemapXml() {
-  return buildUrlSetXml(
-    staticSeoPaths.map((path) => ({
-      path,
-      changeFrequency: path === "/" ? "daily" : "weekly",
-      priority: path === "/" ? 1 : 0.7,
-    })),
-  );
+  return buildUrlSetXml(getStaticPageEntries());
+}
+
+export async function buildRootSitemapXml() {
+  const games = await getTopGames(100);
+  const gameEntries = games.map((game) => ({
+    path: getGamePath(game.slug),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
+  return buildUrlSetXml([...getStaticPageEntries(), ...gameEntries]);
 }
 
 export async function buildGamesSitemapXml() {
@@ -61,6 +66,14 @@ export async function buildGamesSitemapXml() {
 
 export function buildBlogSitemapXml() {
   return buildUrlSetXml([]);
+}
+
+function getStaticPageEntries(): SitemapEntry[] {
+  return staticSeoPaths.map((path) => ({
+    path,
+    changeFrequency: path === "/" ? "daily" : "weekly",
+    priority: path === "/" ? 1 : 0.7,
+  }));
 }
 
 function buildUrlSetXml(entries: SitemapEntry[]) {

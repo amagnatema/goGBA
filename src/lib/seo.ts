@@ -17,7 +17,17 @@ export const siteConfig = {
   ],
 } as const;
 
-export const staticSeoPaths = ["/", "/emulator", "/games", "/library", "/settings"] as const;
+export const staticSeoPaths = [
+  "/",
+  "/emulator",
+  "/games",
+  "/library",
+  "/settings",
+  "/about",
+  "/privacy-policy",
+  "/terms",
+  "/contact",
+] as const;
 
 export function getLocalizedPath(path: string, locale: string) {
   const normalizedPath = path === "/" ? "" : path;

@@ -19,34 +19,38 @@ export default function SettingsPage() {
           </div>
         </section>
         <div className="settings-grid">
-          <SettingsSection title={t("language.title")} description={t("language.description")}>
-            <LanguageSwitcher />
-          </SettingsSection>
-          <SettingsSection title={t("theme.title")} description={t("theme.description")}>
-            <ThemeSwitcher />
-          </SettingsSection>
-          <SettingsSection title={t("keyboard.title")} description={t("keyboard.description")}>
-            <div className="key-grid">
-              {CONTROL_HELP.map(([keyboard, gba]) => (
-                <div className="key-row" key={keyboard}>
-                  <kbd>{keyboard}</kbd>
-                  <span>{gba}</span>
-                </div>
-              ))}
-            </div>
-          </SettingsSection>
-          <SettingsSection title={t("storage.title")} description={t("storage.description")}>
-            <StorageSettings />
-          </SettingsSection>
-          <SettingsSection title={t("core.title")} description={t("core.description")}>
-            <p>
-              {t.rich("core.body", {
-                mgbaJs: () => <code>public/mgba.js</code>,
-                mgbaWasm: () => <code>public/mgba.wasm</code>,
-                createCore: () => <code>window.createMgbaCore</code>,
-              })}
-            </p>
-          </SettingsSection>
+          <div className="settings-column">
+            <SettingsSection title={t("language.title")} description={t("language.description")}>
+              <LanguageSwitcher />
+            </SettingsSection>
+            <SettingsSection title={t("keyboard.title")} description={t("keyboard.description")}>
+              <div className="key-grid">
+                {CONTROL_HELP.map(([keyboard, gba]) => (
+                  <div className="key-row" key={keyboard}>
+                    <kbd>{keyboard}</kbd>
+                    <span>{gba}</span>
+                  </div>
+                ))}
+              </div>
+            </SettingsSection>
+            <SettingsSection title={t("core.title")} description={t("core.description")}>
+              <p>
+                {t.rich("core.body", {
+                  mgbaJs: () => <code>public/mgba.js</code>,
+                  mgbaWasm: () => <code>public/mgba.wasm</code>,
+                  createCore: () => <code>window.createMgbaCore</code>,
+                })}
+              </p>
+            </SettingsSection>
+          </div>
+          <div className="settings-column">
+            <SettingsSection title={t("theme.title")} description={t("theme.description")}>
+              <ThemeSwitcher />
+            </SettingsSection>
+            <SettingsSection title={t("storage.title")} description={t("storage.description")}>
+              <StorageSettings />
+            </SettingsSection>
+          </div>
         </div>
       </div>
     </AppShell>

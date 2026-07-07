@@ -1,6 +1,8 @@
 .seo-content {
   display: grid;
   gap: 24px;
+  width: 100%;
+  min-width: 0;
   margin: 8px auto 0;
   border-top: 1px solid var(--line);
   padding-top: 32px;
@@ -177,6 +179,113 @@
   gap: 22px;
   border-top: 0;
   padding-top: 0;
+}
+
+.legal-page {
+  gap: 22px;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.legal-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  gap: 18px;
+  align-items: end;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 42%),
+    linear-gradient(315deg, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 44%),
+    color-mix(in srgb, var(--surface) 88%, transparent);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.legal-hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+  line-height: var(--lh-tight);
+}
+
+.legal-hero p:last-child {
+  max-width: 760px;
+  margin-top: 12px;
+}
+
+.legal-contact-card {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--surface-2) 58%, transparent);
+  padding: 16px;
+}
+
+.legal-contact-card span {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.legal-contact-card a {
+  overflow-wrap: anywhere;
+  color: var(--accent-2);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.legal-section-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.legal-section {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.legal-section h2,
+.legal-action h2 {
+  margin: 0;
+  font-size: var(--text-xl);
+  line-height: var(--lh-tight);
+}
+
+.legal-section p {
+  margin: 0;
+}
+
+.legal-action p:not(.eyebrow) {
+  margin-top: 12px;
+}
+
+.legal-section ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: var(--lh-body);
+}
+
+.legal-action {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+
+.legal-action .primary-button {
+  display: inline-flex;
+  width: min(100%, 280px);
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  grid-column: auto;
 }
 
 .game-card-grid {
