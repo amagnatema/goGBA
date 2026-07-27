@@ -3,7 +3,6 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { CONTROL_HELP } from "@/components/Controls/KeyboardMapper";
 import { AppShell } from "@/components/Layout/AppShell";
-import { LanguageSwitcher } from "@/components/Settings/LanguageSwitcher";
 import { SettingsSection } from "@/components/Settings/SettingsSection";
 import { StorageSettings } from "@/components/Settings/StorageSettings";
 import { ThemeSwitcher } from "@/components/Settings/ThemeSwitcher";
@@ -58,9 +57,6 @@ export default function SettingsPage() {
         </section>
         <div className="settings-grid">
           <div className="settings-column">
-            <SettingsSection title={t("language.title")} description={t("language.description")}>
-              <LanguageSwitcher />
-            </SettingsSection>
             <SettingsSection title={t("keyboard.title")} description={t("keyboard.description")}>
               <div className="key-grid">
                 {CONTROL_HELP.map(([keyboard, gba]) => (

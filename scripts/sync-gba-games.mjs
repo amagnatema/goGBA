@@ -3,7 +3,7 @@ import fs from "node:fs";
 const args = process.argv.slice(2);
 const limitArg = args.find((arg) => arg.startsWith("--limit="));
 const urlArg = args.find((arg) => arg.startsWith("--url="));
-const limit = limitArg?.split("=")[1] ?? "20";
+const limit = limitArg?.split("=")[1] ?? "100";
 const env = readEnvFile(".env.local");
 const secret = process.env.CRON_SECRET ?? env.CRON_SECRET;
 const baseUrl = urlArg?.split("=")[1] ?? process.env.SYNC_URL ?? "http://127.0.0.1:3001";

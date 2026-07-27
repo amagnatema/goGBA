@@ -8,58 +8,78 @@ export type ScrapedGameListItem = {
   rank: number;
 };
 
-const SOURCE_URL = "https://emulatorgamer.com/zh-cn/games?platform=gba&sort=popular";
+const SOURCE_URL = "https://emulatorgamer.com/zh-cn/games";
+const SOURCE_PAGE_SIZE = 30;
 
 export async function scrapePopularGbaList(limit = 100): Promise<ScrapedGameListItem[]> {
-  const response = await fetchWithTimeout(SOURCE_URL, {
-    headers: {
-      "User-Agent": "RetroPixelBot/1.0 (+https://retropixel.cc)",
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch GBA list: ${response.status}`);
-  }
-
-  const html = await response.text();
-  const links = [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
   const seen = new Set<string>();
   const games: ScrapedGameListItem[] = [];
 
-  for (const match of links) {
-    const href = decodeHtml(match[1]);
-    const body = match[2];
-
-    if (!/\/games\//i.test(href)) {
-      continue;
-    }
-
-    const title = cleanText(stripTags(body));
-    if (!title || title.length < 2) {
-      continue;
-    }
-
-    const detailUrl = new URL(href, SOURCE_URL).toString();
-    const slug = slugify(title);
-    if (seen.has(slug)) {
-      continue;
-    }
-
-    seen.add(slug);
-    games.push({
-      title,
-      slug,
-      cover: extractFirstImage(body, detailUrl),
-      detailUrl,
-      rank: games.length + 1,
+  for (let page = 1; games.length < limit; page += 1) {
+    const pageUrl = new URL(SOURCE_URL);
+    pageUrl.searchParams.set("platform", "gba");
+    pageUrl.searchParams.set("sort", "popular");
+    pageUrl.searchParams.set("page", String(page));
+    const response = await fetchWithTimeout(pageUrl, {
+      headers: {
+        "User-Agent": "RetroPixelBot/1.0 (+https://retropixel.cc)",
+      },
     });
 
-    if (games.length >= limit) {
+    if (!response.ok) {
+      throw new Error(`Failed to fetch GBA list page ${page}: ${response.status}`);
+    }
+
+    const html = await response.text();
+    const links = [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
+    let addedOnPage = 0;
+
+    for (const match of links) {
+      const href = decodeHtml(match[1]);
+      const body = match[2];
+
+      if (!/\/games\//i.test(href)) {
+        continue;
+      }
+
+      const title = cleanText(stripTags(body));
+      if (!title || title.length < 2) {
+        continue;
+      }
+
+      const detailUrl = new URL(href, pageUrl).toString();
+      const slug = getSourceGameSlug(detailUrl, title);
+      if (seen.has(slug)) {
+        continue;
+      }
+
+      seen.add(slug);
+      addedOnPage += 1;
+      games.push({
+        title,
+        slug,
+        cover: extractFirstImage(body, detailUrl),
+        detailUrl,
+        rank: games.length + 1,
+      });
+
+      if (games.length >= limit) {
+        break;
+      }
+    }
+
+    if (addedOnPage === 0 || addedOnPage < SOURCE_PAGE_SIZE) {
       break;
     }
   }
 
   return games;
+}
+
+function getSourceGameSlug(detailUrl: string, fallbackTitle: string) {
+  const sourceSlug = decodeURIComponent(new URL(detailUrl).pathname.split("/").filter(Boolean).at(-1) ?? "");
+
+  return slugify(sourceSlug || fallbackTitle);
 }
 
 export function slugify(value: string) {

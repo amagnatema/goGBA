@@ -37,6 +37,14 @@ const DEFAULT_PLATFORM = "Game Boy Advance";
 const LIST_SELECT =
   "id,title,slug,platform,cover,genre,year,publisher,developer,rating,description,rank,updated_at";
 
+export type GamesPage = {
+  games: GameListItem[];
+  page: number;
+  pageSize: number;
+  total: number;
+  totalPages: number;
+};
+
 export async function getTopGames(limit = 100): Promise<GameListItem[]> {
   const db = await getD1Database();
 
@@ -64,6 +72,60 @@ export async function getTopGames(limit = 100): Promise<GameListItem[]> {
   }
 
   return results.map(rowToListItem);
+}
+
+export async function getGamesPage(page = 1, pageSize = 20): Promise<GamesPage> {
+  const safePage = Math.max(1, Math.floor(page));
+  const safePageSize = Math.min(100, Math.max(1, Math.floor(pageSize)));
+  const db = await getD1Database();
+
+  if (!db) {
+    return paginateSeedGames(safePage, safePageSize);
+  }
+
+  const countRow = await readOrFallback(
+    () => db.prepare("select count(*) as total from games where platform = ?").bind("gba").first<{ total: number }>(),
+    null,
+  );
+  const total = Number(countRow?.total ?? 0);
+
+  if (total === 0) {
+    return paginateSeedGames(safePage, safePageSize);
+  }
+
+  const totalPages = Math.max(1, Math.ceil(total / safePageSize));
+  const currentPage = Math.min(safePage, totalPages);
+  const { results } = await db
+    .prepare(
+      `select ${LIST_SELECT}
+       from games
+       where platform = ?
+       order by rank is null, rank asc, title asc
+       limit ? offset ?`,
+    )
+    .bind("gba", safePageSize, (currentPage - 1) * safePageSize)
+    .all<GameRow>();
+
+  return {
+    games: results.map(rowToListItem),
+    page: currentPage,
+    pageSize: safePageSize,
+    total,
+    totalPages,
+  };
+}
+
+export async function getAllGames(): Promise<GameListItem[]> {
+  const firstPage = await getGamesPage(1, 100);
+  if (firstPage.totalPages === 1) {
+    return firstPage.games;
+  }
+
+  const remainingPages = await Promise.all(
+    Array.from({ length: firstPage.totalPages - 1 }, (_, index) => getGamesPage(index + 2, 100)),
+  );
+
+  return firstPage.games.concat(remainingPages.flatMap((page) => page.games));
 }
 
 export async function getGameBySlug(slug: string): Promise<GameEntry | undefined> {
@@ -294,6 +356,8 @@ function rowToEntry(row: GameRow, screenshotRows: ScreenshotRow[], faqs: GameFaq
   const storyline = row.storyline ?? description;
   const gameplay = row.gameplay ?? description;
   const tips = parseTips(row.tips);
+  const publisher = resolveCompany(row.publisher, description, "publisher");
+  const developer = resolveCompany(row.developer, description, "developer");
 
   return {
     id: row.id,
@@ -311,8 +375,8 @@ function rowToEntry(row: GameRow, screenshotRows: ScreenshotRow[], faqs: GameFaq
     })),
     genre,
     releaseYear,
-    publisher: row.publisher ?? "Unknown",
-    developer: row.developer ?? "Unknown",
+    publisher,
+    developer,
     players: row.players ?? "1 player",
     region: row.region ?? DEFAULT_PLATFORM,
     language: row.language ?? "English",
@@ -330,6 +394,21 @@ function rowToEntry(row: GameRow, screenshotRows: ScreenshotRow[], faqs: GameFaq
     faqs: faqs.length > 0 ? faqs : makeFaqs(title),
     updatedAt: row.updated_at ?? undefined,
   };
+}
+
+function resolveCompany(value: string | null, description: string, kind: "developer" | "publisher") {
+  if (value && value !== "Unknown") {
+    return value;
+  }
+
+  const pattern =
+    kind === "developer"
+      ? /由\s*([^，。,；;]{2,80}?)\s*(?:开发|開發|制作|製作)|developed\s+by\s+([^,.;]{2,80})/i
+      : /(?:开发|開發|制作|製作)\s*(?:并|、|，|,)?\s*(?:由)?\s*([^，。,；;]{2,80}?)\s*(?:发行|發行|出版)|published\s+by\s+([^,.;]{2,80})/i;
+  const match = description.match(pattern);
+  const company = match?.[1] ?? match?.[2];
+
+  return company?.trim() || "Unknown";
 }
 
 function rowToListItem(row: GameRow): GameListItem {
@@ -389,6 +468,20 @@ function toListItem(game: GameEntry): GameListItem {
     rating,
     rank,
     updatedAt,
+  };
+}
+
+function paginateSeedGames(page: number, pageSize: number): GamesPage {
+  const total = seedGames.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const currentPage = Math.min(page, totalPages);
+
+  return {
+    games: seedGames.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(toListItem),
+    page: currentPage,
+    pageSize,
+    total,
+    totalPages,
   };
 }
 

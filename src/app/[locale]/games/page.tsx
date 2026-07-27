@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { AppShell } from "@/components/Layout/AppShell";
 import { PopularGames } from "@/components/PopularGames/PopularGames";
 import { routing } from "@/i18n/routing";
+import { Link } from "@/i18n/navigation";
 import { getGamePath } from "@/lib/games";
-import { getTopGames } from "@/lib/repositories/game.repository";
+import { getGamesPage } from "@/lib/repositories/game.repository";
 import { getLocalizedPath, siteConfig } from "@/lib/seo";
 import { getTranslations } from "next-intl/server";
 
 type GamesPageProps = {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ page?: string }>;
 };
 
 export async function generateMetadata({ params }: GamesPageProps): Promise<Metadata> {
@@ -41,10 +43,12 @@ export async function generateMetadata({ params }: GamesPageProps): Promise<Meta
   };
 }
 
-export default async function GamesPage({ params }: GamesPageProps) {
+export default async function GamesPage({ params, searchParams }: GamesPageProps) {
   const { locale } = await params;
+  const { page: requestedPage } = await searchParams;
   const t = await getTranslations({ locale, namespace: "Games" });
-  const topGames = await getTopGames(100);
+  const parsedPage = Number.parseInt(requestedPage ?? "1", 10);
+  const { games: topGames, page, totalPages } = await getGamesPage(Number.isFinite(parsedPage) ? parsedPage : 1, 20);
   const pageUrl = getLocalizedPath("/games", locale);
   const description = t("description");
   const jsonLd = {
@@ -80,6 +84,39 @@ export default async function GamesPage({ params }: GamesPageProps) {
         </div>
 
         <PopularGames games={topGames} />
+
+        {totalPages > 1 ? (
+          <nav className="games-pagination" aria-label={t("pagination.ariaLabel")}>
+            <Link
+              className={`pagination-link ${page === 1 ? "disabled" : ""}`}
+              href={{ pathname: "/games", query: { page: Math.max(1, page - 1) } }}
+              aria-disabled={page === 1}
+              tabIndex={page === 1 ? -1 : undefined}
+            >
+              {t("pagination.previous")}
+            </Link>
+            <div className="pagination-pages">
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+                <Link
+                  key={pageNumber}
+                  className={`pagination-link pagination-number ${pageNumber === page ? "active" : ""}`}
+                  href={{ pathname: "/games", query: { page: pageNumber } }}
+                  aria-current={pageNumber === page ? "page" : undefined}
+                >
+                  {pageNumber}
+                </Link>
+              ))}
+            </div>
+            <Link
+              className={`pagination-link ${page === totalPages ? "disabled" : ""}`}
+              href={{ pathname: "/games", query: { page: Math.min(totalPages, page + 1) } }}
+              aria-disabled={page === totalPages}
+              tabIndex={page === totalPages ? -1 : undefined}
+            >
+              {t("pagination.next")}
+            </Link>
+          </nav>
+        ) : null}
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </AppShell>

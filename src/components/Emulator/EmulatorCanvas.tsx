@@ -261,9 +261,11 @@ export function EmulatorCanvas() {
 
         <div className="runtime-bar">
           <p>{error ?? message}</p>
-          <div className="pressed-buttons" aria-label={t("pressedButtons")}>
-            {pressedButtons.length ? pressedButtons.map((button) => <span key={button}>{button}</span>) : <span>{t("inputIdle")}</span>}
-          </div>
+          {pressedButtons.length ? (
+            <div className="pressed-buttons" aria-label={t("pressedButtons")}>
+              {pressedButtons.map((button) => <span key={button}>{button}</span>)}
+            </div>
+          ) : null}
         </div>
 
         <div className="control-row">

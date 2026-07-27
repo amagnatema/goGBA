@@ -3,6 +3,8 @@ import { upsertFaqs, upsertGame, upsertScreenshots } from "@/lib/repositories/ga
 import { scrapeGbaDetail } from "@/lib/scraper/gba-detail";
 import { scrapePopularGbaList } from "@/lib/scraper/gba-list";
 import { getD1Database } from "@/lib/d1/server";
+import { getAssetBucket } from "@/lib/d1/server";
+import { mirrorImageToR2 } from "@/lib/services/r2-assets.service";
 import type { GameUpsertInput } from "@/types/game";
 
 type SyncResult = {
@@ -22,6 +24,10 @@ export async function syncPopularGbaGames(limit = 100): Promise<SyncResult> {
   const errors: string[] = [];
 
   try {
+    if (!(await getAssetBucket())) {
+      throw new Error("Cloudflare R2 ASSET_BUCKET binding is not configured.");
+    }
+
     const list = await scrapePopularGbaList(limit);
     total = list.length;
 
@@ -32,6 +38,19 @@ export async function syncPopularGbaGames(limit = 100): Promise<SyncResult> {
         const genre = detail.genre ?? "GBA";
         const description = detail.description ?? `${title} is a popular Game Boy Advance game in the RetroPixel library.`;
         const generated = await generateGameContent({ title, genre, description });
+        const coverSource = detail.cover ?? item.cover;
+        const cover = await mirrorImageToR2(coverSource, {
+          keyPrefix: `gba/covers/${item.slug}`,
+        });
+        const screenshots = await Promise.all(
+          detail.screenshots.map(async (screenshot) => ({
+            ...screenshot,
+            imageUrl:
+              (await mirrorImageToR2(screenshot.imageUrl, {
+                keyPrefix: `gba/screenshots/${item.slug}-${screenshot.sortOrder}`,
+              })) ?? screenshot.imageUrl,
+          })),
+        );
         const gameInput: GameUpsertInput = {
           title,
           slug: item.slug,
@@ -40,7 +59,7 @@ export async function syncPopularGbaGames(limit = 100): Promise<SyncResult> {
           metaDescription: `${title}: ${description}`.slice(0, 155),
           description,
           platform: "gba",
-          cover: detail.cover ?? item.cover,
+          cover,
           genre,
           releaseYear: detail.year ?? 2001,
           publisher: detail.publisher ?? "Unknown",
@@ -74,7 +93,7 @@ export async function syncPopularGbaGames(limit = 100): Promise<SyncResult> {
           throw new Error(`Upsert returned no game id for ${title}`);
         }
 
-        await upsertScreenshots(game.id, detail.screenshots);
+        await upsertScreenshots(game.id, screenshots);
         await upsertFaqs(game.id, generated.faqs);
         synced += 1;
       } catch (error) {

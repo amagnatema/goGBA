@@ -283,7 +283,12 @@
     },
     "eyebrow": "GBA ライブラリ",
     "title": "人気の GBA ゲームをオンラインでプレイ",
-    "description": "人気の Game Boy Advance ゲームを閲覧し、プレイメモ、ローカルセーブ案内、FAQ、構造化データを備えた詳細ページを開けます。"
+    "description": "人気の Game Boy Advance ゲームを閲覧し、プレイメモ、ローカルセーブ案内、FAQ、構造化データを備えた詳細ページを開けます。",
+    "pagination": {
+      "ariaLabel": "ゲームのページネーション",
+      "previous": "前へ",
+      "next": "次へ"
+    }
   },
   "GameDetail": {
     "openEmulator": "エミュレーターを開く",

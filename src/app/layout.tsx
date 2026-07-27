@@ -53,6 +53,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang={locale}>
+      <head>
+        <script
+          defer
+          src="https://vibeloft.ai/telemetry/v1.js"
+          data-vl-product-id="b9d1dc0d-7b5c-43a3-9a40-d2a7775f4a8f"
+          data-vl-auth-key="REPLACE_WITH_NEW_WEB_AUTH_KEY"
+        />
+      </head>
       <body>
         {children}
         {gaId ? (

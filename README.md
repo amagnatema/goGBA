@@ -84,7 +84,7 @@ npx wrangler r2 bucket create retropixel-assets
 ASSET_PUBLIC_BASE_URL=https://assets.retropixel.cc
 ```
 
-For production, add `assets.retropixel.cc` as the R2 custom domain for `retropixel-assets` in Cloudflare so stored objects are available at URLs such as `https://assets.retropixel.cc/gba/covers/example-game.jpg`.
+The production bucket is exposed through the `assets.retropixel.cc` R2 custom domain.
 
 Create the PRD tables:
 
@@ -113,13 +113,13 @@ OPENAI_MODEL=gpt-4.1-mini
 Run a manual sync from this machine directly into the remote D1 database:
 
 ```bash
-npm run sync:games -- --limit=20
+npm run sync:games -- --limit=100
 ```
 
 Run the same sync into the local Wrangler D1 database:
 
 ```bash
-npm run sync:games -- --local --limit=20
+npm run sync:games -- --local --limit=100
 ```
 
 During sync, cover art and screenshots are downloaded from the source site, uploaded to R2, and stored in D1 as first-party URLs:
@@ -132,11 +132,11 @@ gba/screenshots/{slug}-{index}.{ext}
 Use a different bucket or public domain when needed:
 
 ```bash
-ASSET_PUBLIC_BASE_URL=https://assets.retropixel.cc npm run sync:games -- --limit=20
-npm run sync:games -- --asset-bucket=retropixel-assets --asset-base-url=https://assets.retropixel.cc --limit=20
+ASSET_PUBLIC_BASE_URL=https://assets.retropixel.cc npm run sync:games -- --limit=100
+npm run sync:games -- --asset-bucket=retropixel-assets --asset-base-url=https://assets.retropixel.cc --limit=100
 ```
 
-If an image download or R2 upload fails, the sync logs a warning and keeps the original source URL for that image so the game row can still be written. Use `--skip-assets` to write source image URLs without mirroring.
+Image mirroring is strict by default: if an image download or R2 upload fails, the affected sync stops instead of storing a third-party URL. Use `--skip-assets` only when you explicitly want to write source image URLs without mirroring.
 
 ## Cloudflare Deployment Cache
 

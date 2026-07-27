@@ -283,7 +283,12 @@
     },
     "eyebrow": "GBA 游戏库",
     "title": "热门 GBA 游戏在线游玩",
-    "description": "浏览热门 Game Boy Advance 游戏，并打开包含游玩说明、本地存档指引、FAQ 与结构化数据的详情页。"
+    "description": "浏览热门 Game Boy Advance 游戏，并打开包含游玩说明、本地存档指引、FAQ 与结构化数据的详情页。",
+    "pagination": {
+      "ariaLabel": "游戏分页",
+      "previous": "上一页",
+      "next": "下一页"
+    }
   },
   "GameDetail": {
     "openEmulator": "打开模拟器",

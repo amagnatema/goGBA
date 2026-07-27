@@ -3,6 +3,7 @@ import { Gamepad2, Library, Settings, Trophy } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { LanguageSwitcher } from "@/components/Settings/LanguageSwitcher";
 
 type AppShellProps = {
   children: ReactNode;
@@ -44,12 +45,13 @@ export function AppShell({ children }: AppShellProps) {
               </span>
             </Link>
             <nav className="top-nav" aria-label={t("navigation.ariaLabel")}>
-            {navItems.map((item) => (
-              <Link className="nav-link" key={item.href} href={item.href}>
-                <item.icon size={18} aria-hidden="true" />
-                {t(`navigation.${item.labelKey}`)}
-              </Link>
-            ))}
+              {navItems.map((item) => (
+                <Link className="nav-link" key={item.href} href={item.href}>
+                  <item.icon size={18} aria-hidden="true" />
+                  {t(`navigation.${item.labelKey}`)}
+                </Link>
+              ))}
+              <LanguageSwitcher />
             </nav>
           </div>
         </header>

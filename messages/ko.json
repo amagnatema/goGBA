@@ -283,7 +283,12 @@
     },
     "eyebrow": "GBA 라이브러리",
     "title": "인기 GBA 게임 온라인 플레이",
-    "description": "인기 Game Boy Advance 게임을 둘러보고 플레이 메모, 로컬 세이브 안내, FAQ, 구조화 데이터를 갖춘 상세 페이지를 여세요."
+    "description": "인기 Game Boy Advance 게임을 둘러보고 플레이 메모, 로컬 세이브 안내, FAQ, 구조화 데이터를 갖춘 상세 페이지를 여세요.",
+    "pagination": {
+      "ariaLabel": "게임 페이지 탐색",
+      "previous": "이전",
+      "next": "다음"
+    }
   },
   "GameDetail": {
     "openEmulator": "에뮬레이터 열기",

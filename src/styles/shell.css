@@ -134,6 +134,51 @@
   color: var(--ink);
 }
 
+.header-language-switcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--muted);
+  padding: 0 10px 0 12px;
+  transition:
+    background var(--dur-1) var(--ease-out),
+    color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out);
+}
+
+.header-language-switcher:hover,
+.header-language-switcher:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+
+.header-language-switcher select {
+  appearance: none;
+  min-width: 72px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0 18px 0 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.header-language-icon {
+  flex: 0 0 auto;
+}
+
+.header-language-chevron {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+}
+
 .app-main {
   display: grid;
   gap: 32px;

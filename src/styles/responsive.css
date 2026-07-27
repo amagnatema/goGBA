@@ -145,6 +145,30 @@
     transform: translate(-50%, -50%);
   }
 
+  .header-language-switcher {
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    flex: 0 0 42px;
+    justify-content: center;
+    border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+    background: color-mix(in srgb, var(--surface-2) 58%, transparent);
+    color: var(--accent);
+    padding: 0;
+  }
+
+  .header-language-switcher select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-width: 0;
+    opacity: 0;
+  }
+
+  .header-language-chevron {
+    display: none;
+  }
+
   .site-footer-inner {
     display: grid;
     justify-items: center;
@@ -474,6 +498,7 @@
 
   .runtime-bar {
     overflow: hidden;
+    height: 38px;
     border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
     border-radius: var(--radius-md);
     background:
@@ -484,7 +509,21 @@
   }
 
   .runtime-bar p {
+    flex: 1 1 auto;
     white-space: nowrap;
+  }
+
+  .pressed-buttons {
+    flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 50%;
+    overflow: hidden;
+  }
+
+  .pressed-buttons span {
+    flex: 0 0 auto;
+    line-height: 1;
+    padding: 2px 6px;
   }
 
   .control-row {
@@ -684,8 +723,12 @@
   }
 
   .game-card strong {
-    padding-top: calc((100% - 16px) * 1.333 + 10px);
+    display: -webkit-box;
+    overflow: hidden;
+    padding: 2px 2px 4px;
     font-size: var(--text-sm);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 
   .game-card-description {
@@ -748,10 +791,6 @@
   .settings-toggle {
     width: 44px;
     height: 44px;
-  }
-
-  .language-grid {
-    grid-template-columns: 1fr;
   }
 
   .recent-item {

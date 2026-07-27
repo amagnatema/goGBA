@@ -181,6 +181,48 @@
   padding-top: 0;
 }
 
+.games-pagination,
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.games-pagination {
+  margin-top: 28px;
+}
+
+.pagination-link {
+  display: grid;
+  min-width: 42px;
+  min-height: 42px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  color: var(--muted);
+  padding: 8px 13px;
+  text-decoration: none;
+  transition: border-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+
+.pagination-link:hover,
+.pagination-link.active {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.pagination-link.active {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}
+
+.pagination-link.disabled {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
 .legal-page {
   gap: 22px;
   border-top: 0;

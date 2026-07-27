@@ -1,9 +1,9 @@
 import { buildSitemapIndexXml, sitemapHeaders } from "@/lib/sitemap";
 
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 export function GET() {
   return new Response(buildSitemapIndexXml(), {
-    headers: sitemapHeaders,
+    headers: { ...sitemapHeaders, "Cache-Control": "no-store" },
   });
 }

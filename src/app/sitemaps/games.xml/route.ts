@@ -1,9 +1,9 @@
 import { buildGamesSitemapXml, sitemapHeaders } from "@/lib/sitemap";
 
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   return new Response(await buildGamesSitemapXml(), {
-    headers: sitemapHeaders,
+    headers: { ...sitemapHeaders, "Cache-Control": "no-store" },
   });
 }

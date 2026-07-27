@@ -21,6 +21,12 @@
       "database_id": "6c34cbce-2d54-4152-97d0-292184d8d786"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "ASSET_BUCKET",
+      "bucket_name": "retropixel-assets"
+    }
+  ],
   "assets": {
     "binding": "ASSETS",
     "directory": ".open-next/assets"

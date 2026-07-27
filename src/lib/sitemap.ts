@@ -1,7 +1,7 @@
 import { routing } from "@/i18n/routing";
 import { gameCategories, getCategoryPath } from "@/lib/categories";
 import { getGamePath } from "@/lib/games";
-import { getTopGames } from "@/lib/repositories/game.repository";
+import { getAllGames } from "@/lib/repositories/game.repository";
 import { getLocalizedPath, siteConfig, staticSeoPaths } from "@/lib/seo";
 
 type SitemapEntry = {
@@ -12,7 +12,7 @@ type SitemapEntry = {
 
 const XML_DECLARATION = '<?xml version="1.0" encoding="UTF-8"?>';
 const SITEMAP_NAMESPACE = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
-const CACHE_CONTROL = "public, max-age=86400, stale-while-revalidate=604800";
+const CACHE_CONTROL = "no-store";
 
 export const sitemapHeaders = {
   "Content-Type": "application/xml; charset=utf-8",
@@ -43,7 +43,7 @@ export function buildPagesSitemapXml() {
 }
 
 export async function buildRootSitemapXml() {
-  const games = await getTopGames(100);
+  const games = await getAllGames();
   const gameEntries = games.map((game) => ({
     path: getGamePath(game.slug),
     changeFrequency: "weekly" as const,
@@ -54,7 +54,7 @@ export async function buildRootSitemapXml() {
 }
 
 export async function buildGamesSitemapXml() {
-  const games = await getTopGames(100);
+  const games = await getAllGames();
 
   return buildUrlSetXml(
     games.map((game) => ({

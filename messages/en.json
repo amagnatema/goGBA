@@ -283,7 +283,12 @@
     },
     "eyebrow": "GBA library",
     "title": "Popular GBA games online",
-    "description": "Browse popular Game Boy Advance games, then open a focused page with play notes, local save guidance, FAQs, and structured data."
+    "description": "Browse popular Game Boy Advance games, then open a focused page with play notes, local save guidance, FAQs, and structured data.",
+    "pagination": {
+      "ariaLabel": "Games pagination",
+      "previous": "Previous",
+      "next": "Next"
+    }
   },
   "GameDetail": {
     "openEmulator": "Open emulator",
